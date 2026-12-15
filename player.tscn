@@ -1,0 +1,3 @@
+[gd_scene format=3 uid="uid://bnyghe8y5ldi5"]
+
+[node name="Player" type="CharacterBody2D" unique_id=1224726365]
