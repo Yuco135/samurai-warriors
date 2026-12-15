@@ -336,5 +336,6 @@ position = Vector2(-3, -2)
 shape = SubResource("RectangleShape2D_sl0mw")
 
 [node name="Timer" type="Timer" parent="." unique_id=1119690571]
+autostart = true
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

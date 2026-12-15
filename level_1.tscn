@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://cypqskwpsko6o" path="res://Art/Files/Ground.png" id="1_3hls8"]
 [ext_resource type="Script" uid="uid://c487emxfqwc6g" path="res://level_1.gd" id="1_hn12h"]
 [ext_resource type="PackedScene" uid="uid://bnyghe8y5ldi5" path="res://player.tscn" id="2_hbghi"]
+[ext_resource type="PackedScene" uid="uid://b2w15qmnswrvk" path="res://flying_enemy.tscn" id="4_ihfcg"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hbghi"]
 texture = ExtResource("1_3hls8")
@@ -89,3 +90,6 @@ position = Vector2(486, 213)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1423880922]
 position = Vector2(576, 324)
+
+[node name="flying_enemy" parent="." unique_id=491853228 instance=ExtResource("4_ihfcg")]
+position = Vector2(870, 121)
