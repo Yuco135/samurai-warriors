@@ -1,0 +1,349 @@
+[gd_resource type="SpriteFrames" load_steps=96 format=3]
+
+[ext_resource type="Texture2D" path="res://PixelBestiaryDemonsFire/02_Imps_Flame_Skulls/imp_idle_32_32x32_6f.png" id="1_imp_idle_32"]
+[ext_resource type="Texture2D" path="res://PixelBestiaryDemonsFire/02_Imps_Flame_Skulls/imp_fly_32_32x32_6f.png" id="2_imp_fly_32"]
+[ext_resource type="Texture2D" path="res://PixelBestiaryDemonsFire/02_Imps_Flame_Skulls/imp_attack_32_32x32_7f.png" id="3_imp_attack_32"]
+[ext_resource type="Texture2D" path="res://PixelBestiaryDemonsFire/02_Imps_Flame_Skulls/imp_hurt_32_32x32_4f.png" id="4_imp_hurt_32"]
+[ext_resource type="Texture2D" path="res://PixelBestiaryDemonsFire/02_Imps_Flame_Skulls/imp_death_32_32x32_9f.png" id="5_imp_death_32"]
+[ext_resource type="Texture2D" path="res://PixelBestiaryDemonsFire/02_Imps_Flame_Skulls/imp_spawn_32_32x32_8f.png" id="6_imp_spawn_32"]
+[ext_resource type="Texture2D" path="res://PixelBestiaryDemonsFire/02_Imps_Flame_Skulls/flame_skull_idle_32_32x32_8f.png" id="7_flame_skull_idle_32"]
+[ext_resource type="Texture2D" path="res://PixelBestiaryDemonsFire/02_Imps_Flame_Skulls/flame_skull_fly_32_32x32_6f.png" id="8_flame_skull_fly_32"]
+[ext_resource type="Texture2D" path="res://PixelBestiaryDemonsFire/02_Imps_Flame_Skulls/flame_skull_attack_32_32x32_7f.png" id="9_flame_skull_attack_3"]
+[ext_resource type="Texture2D" path="res://PixelBestiaryDemonsFire/02_Imps_Flame_Skulls/flame_skull_hurt_32_32x32_4f.png" id="10_flame_skull_hurt_32"]
+[ext_resource type="Texture2D" path="res://PixelBestiaryDemonsFire/02_Imps_Flame_Skulls/flame_skull_death_32_32x32_10f.png" id="11_flame_skull_death_32"]
+[ext_resource type="Texture2D" path="res://PixelBestiaryDemonsFire/02_Imps_Flame_Skulls/flame_skull_spawn_32_32x32_8f.png" id="12_flame_skull_spawn_32"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0_0"]
+atlas = ExtResource("1_imp_idle_32")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0_1"]
+atlas = ExtResource("1_imp_idle_32")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0_2"]
+atlas = ExtResource("1_imp_idle_32")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0_3"]
+atlas = ExtResource("1_imp_idle_32")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0_4"]
+atlas = ExtResource("1_imp_idle_32")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0_5"]
+atlas = ExtResource("1_imp_idle_32")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1_0"]
+atlas = ExtResource("2_imp_fly_32")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1_1"]
+atlas = ExtResource("2_imp_fly_32")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1_2"]
+atlas = ExtResource("2_imp_fly_32")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1_3"]
+atlas = ExtResource("2_imp_fly_32")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1_4"]
+atlas = ExtResource("2_imp_fly_32")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1_5"]
+atlas = ExtResource("2_imp_fly_32")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2_0"]
+atlas = ExtResource("3_imp_attack_32")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2_1"]
+atlas = ExtResource("3_imp_attack_32")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2_2"]
+atlas = ExtResource("3_imp_attack_32")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2_3"]
+atlas = ExtResource("3_imp_attack_32")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2_4"]
+atlas = ExtResource("3_imp_attack_32")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2_5"]
+atlas = ExtResource("3_imp_attack_32")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2_6"]
+atlas = ExtResource("3_imp_attack_32")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3_0"]
+atlas = ExtResource("4_imp_hurt_32")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3_1"]
+atlas = ExtResource("4_imp_hurt_32")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3_2"]
+atlas = ExtResource("4_imp_hurt_32")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3_3"]
+atlas = ExtResource("4_imp_hurt_32")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4_0"]
+atlas = ExtResource("5_imp_death_32")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4_1"]
+atlas = ExtResource("5_imp_death_32")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4_2"]
+atlas = ExtResource("5_imp_death_32")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4_3"]
+atlas = ExtResource("5_imp_death_32")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4_4"]
+atlas = ExtResource("5_imp_death_32")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4_5"]
+atlas = ExtResource("5_imp_death_32")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4_6"]
+atlas = ExtResource("5_imp_death_32")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4_7"]
+atlas = ExtResource("5_imp_death_32")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4_8"]
+atlas = ExtResource("5_imp_death_32")
+region = Rect2(256, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5_0"]
+atlas = ExtResource("6_imp_spawn_32")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5_1"]
+atlas = ExtResource("6_imp_spawn_32")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5_2"]
+atlas = ExtResource("6_imp_spawn_32")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5_3"]
+atlas = ExtResource("6_imp_spawn_32")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5_4"]
+atlas = ExtResource("6_imp_spawn_32")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5_5"]
+atlas = ExtResource("6_imp_spawn_32")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5_6"]
+atlas = ExtResource("6_imp_spawn_32")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5_7"]
+atlas = ExtResource("6_imp_spawn_32")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6_0"]
+atlas = ExtResource("7_flame_skull_idle_32")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6_1"]
+atlas = ExtResource("7_flame_skull_idle_32")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6_2"]
+atlas = ExtResource("7_flame_skull_idle_32")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6_3"]
+atlas = ExtResource("7_flame_skull_idle_32")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6_4"]
+atlas = ExtResource("7_flame_skull_idle_32")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6_5"]
+atlas = ExtResource("7_flame_skull_idle_32")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6_6"]
+atlas = ExtResource("7_flame_skull_idle_32")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6_7"]
+atlas = ExtResource("7_flame_skull_idle_32")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7_0"]
+atlas = ExtResource("8_flame_skull_fly_32")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7_1"]
+atlas = ExtResource("8_flame_skull_fly_32")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7_2"]
+atlas = ExtResource("8_flame_skull_fly_32")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7_3"]
+atlas = ExtResource("8_flame_skull_fly_32")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7_4"]
+atlas = ExtResource("8_flame_skull_fly_32")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7_5"]
+atlas = ExtResource("8_flame_skull_fly_32")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8_0"]
+atlas = ExtResource("9_flame_skull_attack_3")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8_1"]
+atlas = ExtResource("9_flame_skull_attack_3")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8_2"]
+atlas = ExtResource("9_flame_skull_attack_3")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8_3"]
+atlas = ExtResource("9_flame_skull_attack_3")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8_4"]
+atlas = ExtResource("9_flame_skull_attack_3")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8_5"]
+atlas = ExtResource("9_flame_skull_attack_3")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8_6"]
+atlas = ExtResource("9_flame_skull_attack_3")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_9_0"]
+atlas = ExtResource("10_flame_skull_hurt_32")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_9_1"]
+atlas = ExtResource("10_flame_skull_hurt_32")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_9_2"]
+atlas = ExtResource("10_flame_skull_hurt_32")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_9_3"]
+atlas = ExtResource("10_flame_skull_hurt_32")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_10_0"]
+atlas = ExtResource("11_flame_skull_death_32")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_10_1"]
+atlas = ExtResource("11_flame_skull_death_32")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_10_2"]
+atlas = ExtResource("11_flame_skull_death_32")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_10_3"]
+atlas = ExtResource("11_flame_skull_death_32")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_10_4"]
+atlas = ExtResource("11_flame_skull_death_32")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_10_5"]
+atlas = ExtResource("11_flame_skull_death_32")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_10_6"]
+atlas = ExtResource("11_flame_skull_death_32")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_10_7"]
+atlas = ExtResource("11_flame_skull_death_32")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_10_8"]
+atlas = ExtResource("11_flame_skull_death_32")
+region = Rect2(256, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_10_9"]
+atlas = ExtResource("11_flame_skull_death_32")
+region = Rect2(288, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_11_0"]
+atlas = ExtResource("12_flame_skull_spawn_32")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_11_1"]
+atlas = ExtResource("12_flame_skull_spawn_32")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_11_2"]
+atlas = ExtResource("12_flame_skull_spawn_32")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_11_3"]
+atlas = ExtResource("12_flame_skull_spawn_32")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_11_4"]
+atlas = ExtResource("12_flame_skull_spawn_32")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_11_5"]
+atlas = ExtResource("12_flame_skull_spawn_32")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_11_6"]
+atlas = ExtResource("12_flame_skull_spawn_32")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_11_7"]
+atlas = ExtResource("12_flame_skull_spawn_32")
+region = Rect2(224, 0, 32, 32)
+
+[resource]
+animations = [{"frames": [{"duration": 1.0, "texture": SubResource("AtlasTexture_0_0")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_0_1")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_0_2")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_0_3")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_0_4")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_0_5")}], "loop": true, "name": &"imp_idle_32", "speed": 8.0}, {"frames": [{"duration": 1.0, "texture": SubResource("AtlasTexture_1_0")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_1_1")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_1_2")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_1_3")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_1_4")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_1_5")}], "loop": true, "name": &"imp_fly_32", "speed": 12.0}, {"frames": [{"duration": 1.0, "texture": SubResource("AtlasTexture_2_0")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_2_1")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_2_2")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_2_3")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_2_4")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_2_5")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_2_6")}], "loop": false, "name": &"imp_attack_32", "speed": 12.0}, {"frames": [{"duration": 1.0, "texture": SubResource("AtlasTexture_3_0")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_3_1")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_3_2")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_3_3")}], "loop": false, "name": &"imp_hurt_32", "speed": 12.0}, {"frames": [{"duration": 1.0, "texture": SubResource("AtlasTexture_4_0")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_4_1")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_4_2")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_4_3")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_4_4")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_4_5")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_4_6")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_4_7")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_4_8")}], "loop": false, "name": &"imp_death_32", "speed": 12.0}, {"frames": [{"duration": 1.0, "texture": SubResource("AtlasTexture_5_0")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_5_1")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_5_2")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_5_3")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_5_4")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_5_5")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_5_6")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_5_7")}], "loop": false, "name": &"imp_spawn_32", "speed": 12.0}, {"frames": [{"duration": 1.0, "texture": SubResource("AtlasTexture_6_0")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_6_1")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_6_2")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_6_3")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_6_4")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_6_5")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_6_6")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_6_7")}], "loop": true, "name": &"flame_skull_idle_32", "speed": 8.0}, {"frames": [{"duration": 1.0, "texture": SubResource("AtlasTexture_7_0")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_7_1")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_7_2")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_7_3")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_7_4")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_7_5")}], "loop": true, "name": &"flame_skull_fly_32", "speed": 12.0}, {"frames": [{"duration": 1.0, "texture": SubResource("AtlasTexture_8_0")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_8_1")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_8_2")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_8_3")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_8_4")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_8_5")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_8_6")}], "loop": false, "name": &"flame_skull_attack_32", "speed": 12.0}, {"frames": [{"duration": 1.0, "texture": SubResource("AtlasTexture_9_0")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_9_1")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_9_2")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_9_3")}], "loop": false, "name": &"flame_skull_hurt_32", "speed": 12.0}, {"frames": [{"duration": 1.0, "texture": SubResource("AtlasTexture_10_0")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_10_1")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_10_2")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_10_3")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_10_4")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_10_5")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_10_6")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_10_7")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_10_8")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_10_9")}], "loop": false, "name": &"flame_skull_death_32", "speed": 12.0}, {"frames": [{"duration": 1.0, "texture": SubResource("AtlasTexture_11_0")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_11_1")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_11_2")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_11_3")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_11_4")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_11_5")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_11_6")}, {"duration": 1.0, "texture": SubResource("AtlasTexture_11_7")}], "loop": false, "name": &"flame_skull_spawn_32", "speed": 12.0}]

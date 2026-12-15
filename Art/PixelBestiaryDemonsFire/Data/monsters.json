@@ -1,0 +1,119 @@
+{
+ "hellhound": {
+  "category": "01_Hellhounds_Salamanders",
+  "size": 32,
+  "role": "regular",
+  "hurtbox": [
+   2,
+   13,
+   27,
+   17
+  ],
+  "animations": [
+   "idle",
+   "run",
+   "walk",
+   "attack",
+   "hurt",
+   "death",
+   "spawn"
+  ]
+ },
+ "salamander": {
+  "category": "01_Hellhounds_Salamanders",
+  "size": 32,
+  "role": "regular",
+  "hurtbox": [
+   2,
+   17,
+   25,
+   13
+  ],
+  "animations": [
+   "idle",
+   "walk",
+   "attack",
+   "hurt",
+   "death",
+   "spawn"
+  ]
+ },
+ "imp": {
+  "category": "02_Imps_Flame_Skulls",
+  "size": 32,
+  "role": "regular",
+  "hurtbox": [
+   3,
+   3,
+   19,
+   20
+  ],
+  "animations": [
+   "idle",
+   "fly",
+   "attack",
+   "hurt",
+   "death",
+   "spawn"
+  ]
+ },
+ "flame_skull": {
+  "category": "02_Imps_Flame_Skulls",
+  "size": 32,
+  "role": "regular",
+  "hurtbox": [
+   9,
+   7,
+   11,
+   21
+  ],
+  "animations": [
+   "idle",
+   "fly",
+   "attack",
+   "hurt",
+   "death",
+   "spawn"
+  ]
+ },
+ "cerberus": {
+  "category": "03_Elite_Boss",
+  "size": 64,
+  "role": "elite",
+  "hurtbox": [
+   2,
+   22,
+   54,
+   40
+  ],
+  "animations": [
+   "idle",
+   "run",
+   "attack",
+   "roar",
+   "hurt",
+   "death",
+   "spawn"
+  ]
+ },
+ "demon_lord": {
+  "category": "03_Elite_Boss",
+  "size": 64,
+  "role": "boss",
+  "hurtbox": [
+   2,
+   11,
+   40,
+   51
+  ],
+  "animations": [
+   "idle",
+   "walk",
+   "attack",
+   "hellfire",
+   "hurt",
+   "death",
+   "spawn"
+  ]
+ }
+}

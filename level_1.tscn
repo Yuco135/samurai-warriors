@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://bcqptha6dboak"]
 
 [ext_resource type="Texture2D" uid="uid://cypqskwpsko6o" path="res://Art/Files/Ground.png" id="1_3hls8"]
+[ext_resource type="Script" uid="uid://c487emxfqwc6g" path="res://level_1.gd" id="1_hn12h"]
 [ext_resource type="PackedScene" uid="uid://bnyghe8y5ldi5" path="res://player.tscn" id="2_hbghi"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hbghi"]
@@ -77,13 +78,14 @@ physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_hbghi")
 
 [node name="Level 1" type="Node2D" unique_id=78540268]
+script = ExtResource("1_hn12h")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=292993996]
 tile_map_data = PackedByteArray("AAAQABwAAAAAAAoAAAARABwAAAABAAoAAAASABwAAAACAAoAAAATABwAAAADAAoAAAAUABwAAAAEAAoAAAAVABwAAAAFAAoAAAAWABwAAAAGAAoAAAAXABwAAAAHAAoAAAAYABwAAAAIAAoAAAAZABwAAAAJAAoAAAAaABwAAAAKAAoAAAAbABwAAAALAAoAAAAcABwAAAAMAAoAAAAdABwAAAANAAoAAAAeABwAAAAOAAoAAAAfABwAAAAPAAoAAAAgABwAAAAQAAoAAAAhABwAAAARAAoAAAAiABwAAAASAAoAAAAjABwAAAATAAoAAAAkABwAAAAUAAoAAAAlABwAAAAVAAoAAAAmABwAAAAAAAoAAAAnABwAAAABAAoAAAAoABwAAAACAAoAAAApABwAAAADAAoAAAAqABwAAAAEAAoAAAArABwAAAAFAAoAAAAsABwAAAAGAAoAAAAtABwAAAAHAAoAAAAuABwAAAAIAAoAAAAvABwAAAAJAAoAAAAwABwAAAAKAAoAAAAxABwAAAALAAoAAAAyABwAAAAMAAoAAAAzABwAAAANAAoAAAA0ABwAAAAOAAoAAAA1ABwAAAAPAAoAAAA2ABwAAAAQAAoAAAA3ABwAAAARAAoAAAA4ABwAAAASAAoAAAA5ABwAAAATAAoAAAA6ABwAAAAUAAoAAAA7ABwAAAAVAAoAAAA8ABwAAAAAAAoAAAA9ABwAAAABAAoAAAA+ABwAAAACAAoAAAA/ABwAAAADAAoAAABAABwAAAAEAAoAAABBABwAAAAFAAoAAABCABwAAAAGAAoAAAA=")
 tile_set = SubResource("TileSet_ilcil")
 
 [node name="Player" parent="." unique_id=1224726365 instance=ExtResource("2_hbghi")]
-position = Vector2(484, 417)
+position = Vector2(486, 213)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1423880922]
 position = Vector2(576, 324)
