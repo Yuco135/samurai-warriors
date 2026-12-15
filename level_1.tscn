@@ -1,5 +1,89 @@
-[gd_scene format=3 uid="uid://bcqptha6dboak"]
+[gd_scene format=4 uid="uid://bcqptha6dboak"]
+
+[ext_resource type="Texture2D" uid="uid://cypqskwpsko6o" path="res://Art/Files/Ground.png" id="1_3hls8"]
+[ext_resource type="PackedScene" uid="uid://bnyghe8y5ldi5" path="res://player.tscn" id="2_hbghi"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hbghi"]
+texture = ExtResource("1_3hls8")
+0:9/0 = 0
+1:9/0 = 0
+2:9/0 = 0
+3:9/0 = 0
+4:9/0 = 0
+5:9/0 = 0
+6:9/0 = 0
+7:9/0 = 0
+8:9/0 = 0
+9:9/0 = 0
+10:9/0 = 0
+11:9/0 = 0
+12:9/0 = 0
+13:9/0 = 0
+14:9/0 = 0
+15:9/0 = 0
+16:9/0 = 0
+17:9/0 = 0
+18:9/0 = 0
+19:9/0 = 0
+20:9/0 = 0
+21:9/0 = 0
+0:10/0 = 0
+0:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:10/0 = 0
+1:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:10/0 = 0
+2:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:10/0 = 0
+3:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:10/0 = 0
+4:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+5:10/0 = 0
+5:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:10/0 = 0
+6:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+7:10/0 = 0
+7:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+8:10/0 = 0
+8:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+9:10/0 = 0
+9:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+10:10/0 = 0
+10:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+11:10/0 = 0
+11:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+12:10/0 = 0
+12:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+13:10/0 = 0
+13:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+14:10/0 = 0
+14:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+15:10/0 = 0
+15:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+16:10/0 = 0
+16:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+17:10/0 = 0
+17:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+18:10/0 = 0
+18:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+19:10/0 = 0
+19:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+20:10/0 = 0
+20:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+21:10/0 = 0
+21:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="TileSet" id="TileSet_ilcil"]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_hbghi")
 
 [node name="Level 1" type="Node2D" unique_id=78540268]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=292993996]
+tile_map_data = PackedByteArray("AAAQABwAAAAAAAoAAAARABwAAAABAAoAAAASABwAAAACAAoAAAATABwAAAADAAoAAAAUABwAAAAEAAoAAAAVABwAAAAFAAoAAAAWABwAAAAGAAoAAAAXABwAAAAHAAoAAAAYABwAAAAIAAoAAAAZABwAAAAJAAoAAAAaABwAAAAKAAoAAAAbABwAAAALAAoAAAAcABwAAAAMAAoAAAAdABwAAAANAAoAAAAeABwAAAAOAAoAAAAfABwAAAAPAAoAAAAgABwAAAAQAAoAAAAhABwAAAARAAoAAAAiABwAAAASAAoAAAAjABwAAAATAAoAAAAkABwAAAAUAAoAAAAlABwAAAAVAAoAAAAmABwAAAAAAAoAAAAnABwAAAABAAoAAAAoABwAAAACAAoAAAApABwAAAADAAoAAAAqABwAAAAEAAoAAAArABwAAAAFAAoAAAAsABwAAAAGAAoAAAAtABwAAAAHAAoAAAAuABwAAAAIAAoAAAAvABwAAAAJAAoAAAAwABwAAAAKAAoAAAAxABwAAAALAAoAAAAyABwAAAAMAAoAAAAzABwAAAANAAoAAAA0ABwAAAAOAAoAAAA1ABwAAAAPAAoAAAA2ABwAAAAQAAoAAAA3ABwAAAARAAoAAAA4ABwAAAASAAoAAAA5ABwAAAATAAoAAAA6ABwAAAAUAAoAAAA7ABwAAAAVAAoAAAA8ABwAAAAAAAoAAAA9ABwAAAABAAoAAAA+ABwAAAACAAoAAAA/ABwAAAADAAoAAABAABwAAAAEAAoAAABBABwAAAAFAAoAAABCABwAAAAGAAoAAAA=")
+tile_set = SubResource("TileSet_ilcil")
+
+[node name="Player" parent="." unique_id=1224726365 instance=ExtResource("2_hbghi")]
+position = Vector2(484, 417)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1423880922]
+position = Vector2(576, 324)
