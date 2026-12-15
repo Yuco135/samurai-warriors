@@ -86,10 +86,11 @@ tile_map_data = PackedByteArray("AAAQABwAAAAAAAoAAAARABwAAAABAAoAAAASABwAAAACAAo
 tile_set = SubResource("TileSet_ilcil")
 
 [node name="Player" parent="." unique_id=1224726365 instance=ExtResource("2_hbghi")]
-position = Vector2(486, 213)
+position = Vector2(557, 414)
+
+[node name="flying_enemy" parent="." unique_id=491853228 instance=ExtResource("4_ihfcg")]
+position = Vector2(769, 324)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1423880922]
 position = Vector2(576, 324)
-
-[node name="flying_enemy" parent="." unique_id=491853228 instance=ExtResource("4_ihfcg")]
-position = Vector2(870, 121)
+zoom = Vector2(2, 2)
