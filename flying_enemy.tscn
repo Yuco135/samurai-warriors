@@ -324,6 +324,9 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sl0mw"]
 
 [node name="flying_enemy" type="CharacterBody2D" unique_id=491853228]
+position = Vector2(15, -68)
+collision_layer = 2
+collision_mask = 2
 script = ExtResource("1_hdbr1")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1345131748]
