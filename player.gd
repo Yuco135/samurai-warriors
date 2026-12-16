@@ -18,7 +18,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	weapon_equip = Global.playerWeaponEquip
-	Global.playerDamageAmount = deal_damage_zone
+
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
@@ -46,30 +46,27 @@ func _physics_process(delta: float) -> void:
 				attack_type = "double"
 			else:
 				attack_type = "vertical"
-				set_damage(attack_type)
+			set_damage(attack_type)
 			handle_attack_anim(attack_type)
 				
+				
+	
+	if not current_attack:
+		if is_on_floor():
+			if velocity.x == 0:
+				animated_sprite.play("idle")
+			elif velocity:
+				animated_sprite.play("run")
+				if direction == 1:
+					animated_sprite.flip_h = false
+					deal_damage_zone.scale.x = 1
+				elif direction == -1:
+					animated_sprite.flip_h = true
+					deal_damage_zone.scale.x = -1
+		elif not is_on_floor():
+			animated_sprite.play("fall")
 	
 	move_and_slide()
-	hanle_movement_anim(direction)
-	
-func hanle_movement_anim(dir):
-	if current_attack:
-		return
-	
-	if is_on_floor():
-		if velocity.x == 0:
-			animated_sprite.play("idle")
-		elif velocity:
-			animated_sprite.play("run")
-			if dir == 1:
-				animated_sprite.flip_h = false
-				deal_damage_zone.scale.x = 1
-			elif dir == -1:
-				animated_sprite.flip_h = true
-				deal_damage_zone.scale.x = -1
-	elif not is_on_floor():
-		animated_sprite.play("fall")
 	
 			
 func handle_attack_anim(attack_type):
