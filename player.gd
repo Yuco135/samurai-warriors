@@ -18,6 +18,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	weapon_equip = Global.playerWeaponEquip
+	Global.playerDamageAmount = deal_damage_zone
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
@@ -45,6 +46,7 @@ func _physics_process(delta: float) -> void:
 				attack_type = "double"
 			else:
 				attack_type = "vertical"
+				set_damage(attack_type)
 			handle_attack_anim(attack_type)
 				
 	
@@ -95,3 +97,11 @@ func toggle_damage_collision(attack_type):
 
 func _on_animated_sprite_2d_animation_finished() -> void:
 	current_attack = false
+
+func set_damage(attack_type):
+	var current_damage_to_deal: int 
+	if attack_type == "horizontal" or attack_type == "vertical":
+		current_damage_to_deal = 8
+	elif attack_type == "double":
+		current_damage_to_deal = 16
+	Global.playerDamageAmount = current_damage_to_deal
