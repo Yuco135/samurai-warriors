@@ -1,7 +1,7 @@
 extends Node
 
-var player_body: CharacterBody2D
-var playerWeaponEquip: bool
+var player_body = CharacterBody2D
+var playerWeaponEquip = true
 
-var playerDamageZone: Area2D
+var playerDamageZone = Area2D
 var playerDamageAmount: int

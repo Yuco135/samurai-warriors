@@ -6,7 +6,7 @@ var dir: Vector2
 
 var is_flying_chase = false
 
-var player
+var player = CharacterBody2D
 
 func _process(delta: float) -> void:
 	move(delta)

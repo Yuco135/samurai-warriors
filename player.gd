@@ -18,6 +18,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	weapon_equip = Global.playerWeaponEquip
+	Global.playerDamageZone = deal_damage_zone
 
 	# Add the gravity.
 	if not is_on_floor():
