@@ -14,6 +14,7 @@ func _ready() -> void:
 	Global.player_body = self 
 
 func _physics_process(delta: float) -> void:
+	weapon_equip = Global.playerWeaponEquip
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
@@ -33,6 +34,10 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 	
+	if weapon_equip and not current_attack:
+		if Input.is_action_just_pressed("Attack"):
+			current_attack = true
+			if Input.is_action_just_pressed("Attack") and is_on_floor()
 	
 	move_and_slide()
 	hanle_movement_anim(direction)

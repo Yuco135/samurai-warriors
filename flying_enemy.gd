@@ -4,7 +4,7 @@ extends CharacterBody2D
 const SPEED = 30.0
 var dir: Vector2
 
-var is_flying_chase = true
+var is_flying_chase = false
 
 var player
 
