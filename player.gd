@@ -32,7 +32,6 @@ func _physics_process(delta: float) -> void:
 	var direction := Input.get_axis("Left", "Right")
 	if direction:
 		velocity.x = direction * SPEED
-		animated_sprite.flip_h = direction < 0
 		
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
@@ -61,6 +60,12 @@ func hanle_movement_anim(dir):
 			animated_sprite.play("idle")
 		elif velocity:
 			animated_sprite.play("run")
+			if dir == 1:
+				animated_sprite.flip_h = false
+				deal_damage_zone.scale.x = 1
+			elif dir == -1:
+				animated_sprite.flip_h = true
+				deal_damage_zone.scale.x = -1
 	elif not is_on_floor():
 		animated_sprite.play("fall")
 	
@@ -71,7 +76,22 @@ func handle_attack_anim(attack_type):
 			var animation = str(attack_type, "_attack")
 			animated_sprite.play(animation)
 			print(animation)
+			toggle_damage_collision(attack_type)
 
+func toggle_damage_collision(attack_type):
+	var damage_zone_collision = deal_damage_zone.get_node("CollisionShape2D")
+	var wait_time: float
+	if attack_type == "air":
+		wait_time = 0.6
+	elif attack_type == "horizontal":
+		wait_time = 0.6
+	elif attack_type == "vertical":
+		wait_time = 0.6
+	elif attack_type == "double":
+		wait_time = 1.14
+	damage_zone_collision.disabled = false
+	await get_tree().create_timer(wait_time).timeout
+	damage_zone_collision.disabled = true
 
 func _on_animated_sprite_2d_animation_finished() -> void:
 	current_attack = false
