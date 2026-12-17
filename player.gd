@@ -13,6 +13,7 @@ var weapon_equip: bool
 
 var health = 100
 var can_take_damage = true
+var taking_damage = false
 var dead = false
 
 
@@ -58,7 +59,7 @@ func _physics_process(delta: float) -> void:
 				
 				
 	
-		if not current_attack:
+		if not current_attack and not taking_damage and not dead:
 			if is_on_floor():
 				if velocity.x == 0:
 					animated_sprite.play("idle")
@@ -83,32 +84,31 @@ func check_hitbox():
 		if hitbox.get_parent() is flying_enemy:
 			damage = Global.flying_damage_amount
 			
-	if can_take_damage:
-		take_damage(damage)
-		
-func take_damage(damage):
-	if damage != 0:
-		if health > 0:
-			health -= damage
-			print("health: ", health)
-			if health <= 0:
-				health = 0
-				dead = true
-				Global.player_alive = false
-				velocity.x = 0
-				handle_death_animation()
-			take_damage_cooldown(1.0)
-			
-func handle_death_animation():
-	$CollisionShape2D.position.y = 5
-	animated_sprite.play("death")
-	await get_tree().create_timer(2.5).timeout
-	self.queue_free()
-		
-func take_damage_cooldown(wait_time):
-	can_take_damage = false
-	await get_tree().create_timer(wait_time).timeout
-	can_take_damage = true
+	if can_take_damage and damage != 0 and health > 0:
+		health -= damage
+		print("health: ", health)
+		if health <= 0:
+			health = 0
+			dead = true
+			Global.player_alive = false
+			velocity.x = 0
+			animated_sprite.play("death")
+			await get_tree().create_timer(0.3).timeout
+			$Camera2D.zoom.x = 4
+			$Camera2D.zoom.y = 4
+			await get_tree().create_timer(2.5).timeout
+			self.queue_free()
+					
+					
+		taking_damage = true
+		animated_sprite.play("damage")
+		$"knockback timer".start()
+		can_take_damage = false
+		await get_tree().create_timer(1.0).timeout
+		can_take_damage = true
+		taking_damage = false
+
+
 	
 func handle_attack_anim(attack_type):
 	if weapon_equip:
@@ -143,3 +143,11 @@ func set_damage(attack_type):
 	elif attack_type == "double":
 		current_damage_to_deal = 16
 	Global.player_damage_amount = current_damage_to_deal
+
+
+func _on_knockback_timer_timeout() -> void:
+	var direction := Input.get_axis("Left", "Right")
+	if direction == 1:
+		position.x += 50
+	if direction == -1:
+		position.x  -= 50
