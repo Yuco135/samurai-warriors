@@ -387,14 +387,16 @@ size = Vector2(27, 50)
 radius = 13.0
 height = 62.0
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_w11f4"]
+radius = 13.0
+height = 50.0
+
 [node name="Player" type="CharacterBody2D" unique_id=1224726365]
 script = ExtResource("1_sweqy")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2027541599]
 sprite_frames = SubResource("SpriteFrames_3sy6q")
-animation = &"horizontal_attack"
-frame = 3
-frame_progress = 1.0
+animation = &"idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=977581743]
 position = Vector2(1.5, -3)
@@ -408,5 +410,13 @@ shape = SubResource("CapsuleShape2D_3sy6q")
 disabled = true
 
 [node name="player_hitbox" type="Area2D" parent="." unique_id=1323015487]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="player_hitbox" unique_id=269912482]
+position = Vector2(1, -3)
+shape = SubResource("CapsuleShape2D_w11f4")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=37671602]
+position = Vector2(0, -53)
+zoom = Vector2(2, 2)
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]

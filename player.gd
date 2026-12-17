@@ -11,65 +11,105 @@ var attack_type: String
 var current_attack = false
 var weapon_equip: bool
 
+var health = 100
+var can_take_damage = true
+var dead = false
 
 
 func _ready() -> void:
 	Global.player_body = self 
+	Global.player_alive = true
 
 func _physics_process(delta: float) -> void:
 	weapon_equip = Global.player_weapon_equip
 	Global.player_damage_zone = deal_damage_zone
 
 	# Add the gravity.
+	
 	if not is_on_floor():
 		velocity += get_gravity() * delta
-
-	# Handle jump.
-	if Input.is_action_just_pressed("Jump") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
-		
-
-	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
-	var direction := Input.get_axis("Left", "Right")
-	if direction:
-		velocity.x = direction * SPEED
-		
-	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
 	
-	if weapon_equip and not current_attack:
-		if Input.is_action_just_pressed("Attack Left") or Input.is_action_just_pressed("Attack Right"):
-			current_attack = true
-			if Input.is_action_just_pressed("Attack Left") and is_on_floor():
-				attack_type = "horizontal"
-			elif Input.is_action_just_pressed("Attack Right") and is_on_floor():
-				attack_type = "double"
-			else:
-				attack_type = "vertical"
-			set_damage(attack_type)
-			handle_attack_anim(attack_type)
+	if not dead:
+		# Handle jump.
+		if Input.is_action_just_pressed("Jump") and is_on_floor():
+			velocity.y = JUMP_VELOCITY
+		
+
+		# Get the input direction and handle the movement/deceleration.
+		# As good practice, you should replace UI actions with custom gameplay actions.
+		var direction := Input.get_axis("Left", "Right")
+		if direction:
+			velocity.x = direction * SPEED
+			
+		else:
+			velocity.x = move_toward(velocity.x, 0, SPEED)
+	
+		if weapon_equip and not current_attack:
+			if Input.is_action_just_pressed("Attack Left") or Input.is_action_just_pressed("Attack Right"):
+				current_attack = true
+				if Input.is_action_just_pressed("Attack Left") and is_on_floor():
+					attack_type = "horizontal"
+				elif Input.is_action_just_pressed("Attack Right") and is_on_floor():
+					attack_type = "double"
+				else:
+					attack_type = "vertical"
+				set_damage(attack_type)
+				handle_attack_anim(attack_type) 
 				
 				
 	
-	if not current_attack:
-		if is_on_floor():
-			if velocity.x == 0:
-				animated_sprite.play("idle")
-			elif velocity:
-				animated_sprite.play("run")
-				if direction == 1:
-					animated_sprite.flip_h = false
-					deal_damage_zone.scale.x = 1
-				elif direction == -1:
-					animated_sprite.flip_h = true
-					deal_damage_zone.scale.x = -1
-		elif not is_on_floor():
-			animated_sprite.play("fall")
-	
+		if not current_attack:
+			if is_on_floor():
+				if velocity.x == 0:
+					animated_sprite.play("idle")
+				elif velocity:
+					animated_sprite.play("run")
+					if direction == 1:
+						animated_sprite.flip_h = false
+						deal_damage_zone.scale.x = 1
+					elif direction == -1:
+						animated_sprite.flip_h = true
+						deal_damage_zone.scale.x = -1
+			elif not is_on_floor():
+				animated_sprite.play("fall")
+		check_hitbox()
 	move_and_slide()
 	
+func check_hitbox():
+	var hitbox_areas = $player_hitbox.get_overlapping_areas()
+	var damage:int
+	if hitbox_areas:
+		var hitbox = hitbox_areas.front()
+		if hitbox.get_parent() is flying_enemy:
+			damage = Global.flying_damage_amount
 			
+	if can_take_damage:
+		take_damage(damage)
+		
+func take_damage(damage):
+	if damage != 0:
+		if health > 0:
+			health -= damage
+			print("health: ", health)
+			if health <= 0:
+				health = 0
+				dead = true
+				Global.player_alive = false
+				velocity.x = 0
+				handle_death_animation()
+			take_damage_cooldown(1.0)
+			
+func handle_death_animation():
+	$CollisionShape2D.position.y = 5
+	animated_sprite.play("death")
+	await get_tree().create_timer(2.5).timeout
+	self.queue_free()
+		
+func take_damage_cooldown(wait_time):
+	can_take_damage = false
+	await get_tree().create_timer(wait_time).timeout
+	can_take_damage = true
+	
 func handle_attack_anim(attack_type):
 	if weapon_equip:
 		if current_attack:

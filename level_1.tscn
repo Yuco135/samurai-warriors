@@ -88,10 +88,6 @@ tile_set = SubResource("TileSet_ilcil")
 [node name="Player" parent="." unique_id=1224726365 instance=ExtResource("2_hbghi")]
 position = Vector2(557, 414)
 
-[node name="Camera2D" type="Camera2D" parent="Player" unique_id=725925250]
-position = Vector2(0, -95)
-zoom = Vector2(2, 2)
-
 [node name="flying_enemy" parent="." unique_id=491853228 instance=ExtResource("4_ihfcg")]
 position = Vector2(680, 375)
 

@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+class_name flying_enemy
+
 
 const SPEED = 30.0
 var dir: Vector2
@@ -19,13 +21,19 @@ var dealing_damage = 20
 func _process(delta: float) -> void:
 	Global.flying_damage_amount = dealing_damage
 	Global.flying_damage_zone = $deal_damage
+	
+	if Global.player_alive:
+		is_flying_chase = true
+	elif Global.player_alive:
+		is_flying_chase = false	
+	
 	animation()
 	
 func _physics_process(delta: float) -> void:
 	player = Global.player_body
 	if not dead:
 		is_roaming = true
-		if not taking_damage and is_flying_chase:
+		if not taking_damage and is_flying_chase and Global.player_alive:
 			velocity = position.direction_to(player.position) * SPEED
 			dir.x = abs(velocity.x) / velocity.x
 		elif taking_damage:
