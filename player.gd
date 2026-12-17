@@ -1,11 +1,20 @@
 extends CharacterBody2D
 
+class_name Player
+
+@onready var animated_sprite = $AnimatedSprite2D
+@onready var deal_damage_zone = $"DealDamageZone"
 
 const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
 
-@onready var animated_sprite = $AnimatedSprite2D
-@onready var deal_damage_zone = $"DealDamageZone"
+const DASH_SPEED = 1300.0
+var dashing = false
+var can_dash = true
+
+const FOCUS_SPEED = 10.0
+var focusing = false
+var can_focus = true
 
 var attack_type: String
 var current_attack = false
@@ -35,12 +44,31 @@ func _physics_process(delta: float) -> void:
 		if Input.is_action_just_pressed("Jump") and is_on_floor():
 			velocity.y = JUMP_VELOCITY
 		
-
+		#Abilities
+		if Input.is_action_just_pressed("Dash") and can_dash:
+			dashing = true
+			can_dash = false
+			$dash_timer.start()
+			$dash_again.start()
+			
+		if Input.is_action_just_pressed("focus") and can_focus:
+			var flying_enemy_scene = preload("res://flying_enemy.gd")
+			flying_enemy_scene.speed = FOCUS_SPEED
+			focusing = true
+			can_focus = false
+			$focus_timer.start()
+			
+			$focus_again.start()
+			
+			
 		# Get the input direction and handle the movement/deceleration.
 		# As good practice, you should replace UI actions with custom gameplay actions.
 		var direction := Input.get_axis("Left", "Right")
 		if direction:
-			velocity.x = direction * SPEED
+			if dashing:
+				velocity.x = direction * DASH_SPEED
+			else: 
+				velocity.x = direction * SPEED
 			
 		else:
 			velocity.x = move_toward(velocity.x, 0, SPEED)
@@ -76,6 +104,19 @@ func _physics_process(delta: float) -> void:
 		check_hitbox()
 	move_and_slide()
 	
+#Attack Animations
+func handle_attack_anim(attack_type):
+	if weapon_equip:
+		if current_attack:
+			var animation = str(attack_type, "_attack")
+			animated_sprite.play(animation)
+			print(animation)
+			toggle_damage_collision(attack_type)
+
+func _on_animated_sprite_2d_animation_finished() -> void:
+	current_attack = false
+	
+#Taking Damage and health
 func check_hitbox():
 	var hitbox_areas = $player_hitbox.get_overlapping_areas()
 	var damage:int
@@ -86,6 +127,7 @@ func check_hitbox():
 			
 	if can_take_damage and damage != 0 and health > 0:
 		health -= damage
+		$Health.text = "Health: " + str(health)
 		print("health: ", health)
 		if health <= 0:
 			health = 0
@@ -109,15 +151,7 @@ func check_hitbox():
 		taking_damage = false
 
 
-	
-func handle_attack_anim(attack_type):
-	if weapon_equip:
-		if current_attack:
-			var animation = str(attack_type, "_attack")
-			animated_sprite.play(animation)
-			print(animation)
-			toggle_damage_collision(attack_type)
-
+#Attacking collisions
 func toggle_damage_collision(attack_type):
 	var damage_zone_collision = deal_damage_zone.get_node("CollisionShape2D")
 	var wait_time: float
@@ -133,9 +167,8 @@ func toggle_damage_collision(attack_type):
 	await get_tree().create_timer(wait_time).timeout
 	damage_zone_collision.disabled = true
 
-func _on_animated_sprite_2d_animation_finished() -> void:
-	current_attack = false
 
+#Dealing Damage Amount
 func set_damage(attack_type):
 	var current_damage_to_deal: int 
 	if attack_type == "horizontal" or attack_type == "vertical":
@@ -151,3 +184,19 @@ func _on_knockback_timer_timeout() -> void:
 		position.x += 50
 	if direction == -1:
 		position.x  -= 50
+
+
+func _on_dash_timer_timeout() -> void:
+	dashing = false
+
+
+func _on_dash_again_timeout() -> void:
+	can_dash = true
+
+
+func _on_focus_timer_timeout() -> void:
+	focusing = false
+
+
+func _on_focus_again_timeout() -> void:
+	can_focus = true

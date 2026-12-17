@@ -89,7 +89,7 @@ tile_set = SubResource("TileSet_ilcil")
 position = Vector2(557, 414)
 
 [node name="flying_enemy" parent="." unique_id=491853228 instance=ExtResource("4_ihfcg")]
-position = Vector2(680, 375)
+position = Vector2(457, 361)
 
 [node name="FlyingEnCollisions" type="StaticBody2D" parent="." unique_id=2044845348]
 collision_layer = 2

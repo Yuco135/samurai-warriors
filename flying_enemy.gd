@@ -3,10 +3,10 @@ extends CharacterBody2D
 class_name flying_enemy
 
 
-const SPEED = 30.0
+var SPEED = 30.0
 var dir: Vector2
 
-var is_flying_chase = true
+var is_flying_chase = false
 var player = CharacterBody2D
 
 var health = 50
