@@ -10,9 +10,15 @@ var player = CharacterBody2D
 var health = 50
 var dead = false
 var taking_damage = false
+
 var is_roaming: bool 
 
+var dealing_damage = 20
+
+
 func _process(delta: float) -> void:
+	Global.flying_damage_amount = dealing_damage
+	Global.flying_damage_zone = $deal_damage
 	animation()
 	
 func _physics_process(delta: float) -> void:
@@ -67,8 +73,8 @@ func choose(array):
 
 
 func _on_hitbox_area_entered(area: Area2D) -> void:
-	if area == Global.playerDamageZone:
-		var damage = Global.playerDamageAmount
+	if area == Global.player_damage_zone:
+		var damage = Global.player_damage_amount
 		take_damage(damage)
 		
 func take_damage(damage):

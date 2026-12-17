@@ -17,8 +17,8 @@ func _ready() -> void:
 	Global.player_body = self 
 
 func _physics_process(delta: float) -> void:
-	weapon_equip = Global.playerWeaponEquip
-	Global.playerDamageZone = deal_damage_zone
+	weapon_equip = Global.player_weapon_equip
+	Global.player_damage_zone = deal_damage_zone
 
 	# Add the gravity.
 	if not is_on_floor():
@@ -102,4 +102,4 @@ func set_damage(attack_type):
 		current_damage_to_deal = 8
 	elif attack_type == "double":
 		current_damage_to_deal = 16
-	Global.playerDamageAmount = current_damage_to_deal
+	Global.player_damage_amount = current_damage_to_deal
