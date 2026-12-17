@@ -224,7 +224,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_7mddw")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"Death",
 "speed": 6.0
 }, {
@@ -323,6 +323,9 @@ animations = [{
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sl0mw"]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_w11f4"]
+radius = 15.132746
+
 [node name="flying_enemy" type="CharacterBody2D" unique_id=491853228]
 position = Vector2(15, -68)
 collision_layer = 2
@@ -331,8 +334,7 @@ script = ExtResource("1_hdbr1")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1345131748]
 sprite_frames = SubResource("SpriteFrames_3sy6q")
-animation = &"Idle"
-frame_progress = 0.07067233
+animation = &"Death"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1391156170]
 position = Vector2(-3, -2)
@@ -341,4 +343,11 @@ shape = SubResource("RectangleShape2D_sl0mw")
 [node name="Timer" type="Timer" parent="." unique_id=1119690571]
 autostart = true
 
+[node name="hitbox" type="Area2D" parent="." unique_id=157317890]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox" unique_id=158188191]
+position = Vector2(-3, -2)
+shape = SubResource("CircleShape2D_w11f4")
+
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="area_entered" from="hitbox" to="." method="_on_hitbox_area_entered"]
