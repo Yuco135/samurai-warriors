@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://flm1nn38utu"]
 
-[ext_resource type="Script" uid="uid://dp6ts6v3p21lw" path="res://player.gd" id="1_2dedv"]
+[ext_resource type="Script" uid="uid://cnhiqp2h3d8kw" path="res://player_2.gd" id="1_2dedv"]
 [ext_resource type="Texture2D" uid="uid://jqldhxruid5y" path="res://Art/TheDarkRedOne/Jump.png" id="2_fqpan"]
 [ext_resource type="Texture2D" uid="uid://mtp28kskriwm" path="res://Art/TheDarkRedOne/Take Hit.png" id="3_7gy1f"]
 [ext_resource type="Texture2D" uid="uid://d2lm77qjqhxp4" path="res://Art/TheDarkRedOne/Death.png" id="4_uns0w"]

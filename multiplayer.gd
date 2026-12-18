@@ -23,19 +23,18 @@ func get_message(message: String):
 	print(message)
 
 func on_connected():
-	print("connected succesfully")
+	print("connected successfully, my id: ", multiplayer.get_unique_id())
 	
 func on_peer_connected(id: int):
 	print("Peer connected successfully " + str(id))
 	if not multiplayer.is_server():
 		return
-	
 	create_player(id)
 	
 func create_player(id: int):
-	var player = load("res://player.tscn").instantiate()
-	player.name = str(id)
-	player.set_multiplayer_authority(id)
+	var path = "res://player.tscn" if id == 1 else "res://player2.tscn"
+	var player = load(path).instantiate()
+	player.name = str(id)   # must be set BEFORE add_child
 	$Players.add_child(player)
 		
 	
@@ -48,7 +47,7 @@ func _on_create_server_pressed() -> void:
 
 func _on_create_client_pressed() -> void:
 	var peer = ENetMultiplayerPeer.new()
-	peer.create_client(address, PORT)
+	peer.create_client("127.0.0.1", PORT)
 	multiplayer.multiplayer_peer = peer
 
 

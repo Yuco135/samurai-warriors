@@ -27,12 +27,12 @@ func _enter_tree() -> void:
 
 func _ready() -> void:
 	$Camera2D.enabled = is_multiplayer_authority()
+	print(name, " authority: ", get_multiplayer_authority(), " | I am: ", multiplayer.get_unique_id())
 	
 	if is_multiplayer_authority():
 		$Camera2D.make_current()
-	
-	Global.player_body = self 
-	Global.player_alive = true
+		Global.player_body = self 
+		Global.player_alive = true
 
 func _physics_process(delta: float) -> void:
 	if not is_multiplayer_authority():
@@ -106,6 +106,7 @@ func _physics_process(delta: float) -> void:
 	
 	sync_pos.rpc(global_position)
 	
+@rpc("authority", "call_remote", "unreliable")
 func sync_pos(pos: Vector2):
 	global_position = pos
 
