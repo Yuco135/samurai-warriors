@@ -435,13 +435,7 @@ wait_time = 0.2
 
 [node name="dash_again" type="Timer" parent="." unique_id=180253025]
 
-[node name="focus_timer" type="Timer" parent="." unique_id=1079835322]
-
-[node name="focus_again" type="Timer" parent="." unique_id=1667474503]
-
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="timeout" from="knockback timer" to="." method="_on_knockback_timer_timeout"]
 [connection signal="timeout" from="dash_timer" to="." method="_on_dash_timer_timeout"]
 [connection signal="timeout" from="dash_again" to="." method="_on_dash_again_timeout"]
-[connection signal="timeout" from="focus_timer" to="." method="_on_focus_timer_timeout"]
-[connection signal="timeout" from="focus_again" to="." method="_on_focus_again_timeout"]

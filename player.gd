@@ -12,9 +12,6 @@ const DASH_SPEED = 1300.0
 var dashing = false
 var can_dash = true
 
-const FOCUS_SPEED = 10.0
-var focusing = false
-var can_focus = true
 
 var attack_type: String
 var current_attack = false
@@ -51,14 +48,7 @@ func _physics_process(delta: float) -> void:
 			$dash_timer.start()
 			$dash_again.start()
 			
-		if Input.is_action_just_pressed("focus") and can_focus:
-			var flying_enemy_scene = preload("res://flying_enemy.gd")
-			flying_enemy_scene.speed = FOCUS_SPEED
-			focusing = true
-			can_focus = false
-			$focus_timer.start()
-			
-			$focus_again.start()
+	
 			
 			
 		# Get the input direction and handle the movement/deceleration.
@@ -192,11 +182,3 @@ func _on_dash_timer_timeout() -> void:
 
 func _on_dash_again_timeout() -> void:
 	can_dash = true
-
-
-func _on_focus_timer_timeout() -> void:
-	focusing = false
-
-
-func _on_focus_again_timeout() -> void:
-	can_focus = true
