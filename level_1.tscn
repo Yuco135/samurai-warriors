@@ -1,9 +1,9 @@
 [gd_scene format=4 uid="uid://bcqptha6dboak"]
 
 [ext_resource type="Texture2D" uid="uid://cypqskwpsko6o" path="res://Art/Files/Ground.png" id="1_3hls8"]
-[ext_resource type="Script" uid="uid://c487emxfqwc6g" path="res://level_1.gd" id="1_hn12h"]
 [ext_resource type="PackedScene" uid="uid://bnyghe8y5ldi5" path="res://player.tscn" id="2_hbghi"]
 [ext_resource type="PackedScene" uid="uid://b2w15qmnswrvk" path="res://flying_enemy.tscn" id="4_ihfcg"]
+[ext_resource type="Script" uid="uid://c8nvalalrp6c0" path="res://multiplayer.gd" id="5_rka8t"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hbghi"]
 texture = ExtResource("1_3hls8")
@@ -79,17 +79,14 @@ physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_hbghi")
 
 [node name="Level 1" type="Node2D" unique_id=78540268]
-script = ExtResource("1_hn12h")
+script = ExtResource("5_rka8t")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=292993996]
 tile_map_data = PackedByteArray("AAAQABwAAAAAAAoAAAARABwAAAABAAoAAAASABwAAAACAAoAAAATABwAAAADAAoAAAAUABwAAAAEAAoAAAAVABwAAAAFAAoAAAAWABwAAAAGAAoAAAAXABwAAAAHAAoAAAAYABwAAAAIAAoAAAAZABwAAAAJAAoAAAAaABwAAAAKAAoAAAAbABwAAAALAAoAAAAcABwAAAAMAAoAAAAdABwAAAANAAoAAAAeABwAAAAOAAoAAAAfABwAAAAPAAoAAAAgABwAAAAQAAoAAAAhABwAAAARAAoAAAAiABwAAAASAAoAAAAjABwAAAATAAoAAAAkABwAAAAUAAoAAAAlABwAAAAVAAoAAAAmABwAAAAAAAoAAAAnABwAAAABAAoAAAAoABwAAAACAAoAAAApABwAAAADAAoAAAAqABwAAAAEAAoAAAArABwAAAAFAAoAAAAsABwAAAAGAAoAAAAtABwAAAAHAAoAAAAuABwAAAAIAAoAAAAvABwAAAAJAAoAAAAwABwAAAAKAAoAAAAxABwAAAALAAoAAAAyABwAAAAMAAoAAAAzABwAAAANAAoAAAA0ABwAAAAOAAoAAAA1ABwAAAAPAAoAAAA2ABwAAAAQAAoAAAA3ABwAAAARAAoAAAA4ABwAAAASAAoAAAA5ABwAAAATAAoAAAA6ABwAAAAUAAoAAAA7ABwAAAAVAAoAAAA8ABwAAAAAAAoAAAA9ABwAAAABAAoAAAA+ABwAAAACAAoAAAA/ABwAAAADAAoAAABAABwAAAAEAAoAAABBABwAAAAFAAoAAABCABwAAAAGAAoAAAA7AAkAAAAAAAoAAAA7AAoAAAAAAAoAAAA7AAsAAAAAAAoAAAA7AAwAAAAAAAoAAAA7AA0AAAAAAAoAAAA7AA4AAAAAAAoAAAA7AA8AAAAAAAoAAAA7ABAAAAAAAAoAAAA7ABEAAAAAAAoAAAA7ABIAAAAAAAoAAAA7ABMAAAAAAAoAAAA7ABQAAAAAAAoAAAA7ABUAAAAAAAoAAAA7ABYAAAAAAAoAAAA7ABcAAAAAAAoAAAA7ABgAAAAAAAoAAAA7ABkAAAAAAAoAAAA7ABoAAAAAAAoAAAA7ABsAAAAAAAoAAAAQAAgAAAAAAAoAAAAQAAkAAAAAAAoAAAAQAAoAAAAAAAoAAAAQAAsAAAAAAAoAAAAQAAwAAAAAAAoAAAAQAA0AAAAAAAoAAAAQAA4AAAAAAAoAAAAQAA8AAAAAAAoAAAAQABAAAAAAAAoAAAAQABEAAAAAAAoAAAAQABIAAAAAAAoAAAAQABMAAAAAAAoAAAAQABQAAAAAAAoAAAAQABUAAAAAAAoAAAAQABYAAAAAAAoAAAAQABcAAAAAAAoAAAAQABgAAAAAAAoAAAAQABkAAAAAAAoAAAAQABoAAAAAAAoAAAAQABsAAAAAAAoAAAA=")
 tile_set = SubResource("TileSet_ilcil")
 
-[node name="Player" parent="." unique_id=1224726365 instance=ExtResource("2_hbghi")]
-position = Vector2(557, 414)
-
 [node name="flying_enemy" parent="." unique_id=491853228 instance=ExtResource("4_ihfcg")]
-position = Vector2(457, 361)
+position = Vector2(759, -158)
 
 [node name="FlyingEnCollisions" type="StaticBody2D" parent="." unique_id=2044845348]
 collision_layer = 2
@@ -98,3 +95,31 @@ collision_mask = 2
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="FlyingEnCollisions" unique_id=1664601353]
 position = Vector2(0, 18)
 polygon = PackedVector2Array(266, 414, 946, 417, 943, 140, 264, 141, 267, 412, 220, 409, 240, 100, 961, 118, 977, 425, 707, 452)
+
+[node name="Players" type="Node" parent="." unique_id=763543481]
+
+[node name="Player" parent="Players" unique_id=1224726365 instance=ExtResource("2_hbghi")]
+position = Vector2(557, 414)
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=742420790]
+_spawnable_scenes = PackedStringArray("uid://bnyghe8y5ldi5")
+spawn_path = NodePath("../Players")
+
+[node name="Multiplayer" type="CanvasLayer" parent="." unique_id=2142443524]
+
+[node name="Create Server" type="Button" parent="Multiplayer" unique_id=115736975]
+offset_left = 546.0
+offset_top = 263.0
+offset_right = 650.0
+offset_bottom = 294.0
+text = "Creat Server"
+
+[node name="Create Client" type="Button" parent="Multiplayer" unique_id=48846217]
+offset_left = 578.0
+offset_top = 318.0
+offset_right = 631.0
+offset_bottom = 349.0
+text = "Client"
+
+[connection signal="pressed" from="Multiplayer/Create Server" to="Multiplayer" method="_on_create_server_pressed"]
+[connection signal="pressed" from="Multiplayer/Create Client" to="Multiplayer" method="_on_create_client_pressed"]

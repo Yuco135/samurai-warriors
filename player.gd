@@ -22,12 +22,22 @@ var can_take_damage = true
 var taking_damage = false
 var dead = false
 
+func _enter_tree() -> void:
+	set_multiplayer_authority(int(name))
 
 func _ready() -> void:
+	$Camera2D.enabled = is_multiplayer_authority()
+	
+	if is_multiplayer_authority():
+		$Camera2D.make_current()
+	
 	Global.player_body = self 
 	Global.player_alive = true
 
 func _physics_process(delta: float) -> void:
+	if not is_multiplayer_authority():
+		return
+	
 	weapon_equip = Global.player_weapon_equip
 	Global.player_damage_zone = deal_damage_zone
 
@@ -93,6 +103,13 @@ func _physics_process(delta: float) -> void:
 				animated_sprite.play("fall")
 		check_hitbox()
 	move_and_slide()
+	
+	sync_pos.rpc(global_position)
+	
+func sync_pos(pos: Vector2):
+	global_position = pos
+
+	
 	
 #Attack Animations
 func handle_attack_anim(attack_type):
@@ -166,6 +183,7 @@ func set_damage(attack_type):
 	elif attack_type == "double":
 		current_damage_to_deal = 16
 	Global.player_damage_amount = current_damage_to_deal
+
 
 
 func _on_knockback_timer_timeout() -> void:
