@@ -7,7 +7,7 @@ var SPEED = 30.0
 var dir: Vector2
 
 var is_flying_chase = false
-var player = CharacterBody2D
+var player = Player
 
 var health = 50
 var dead = false
@@ -24,8 +24,8 @@ func _process(delta: float) -> void:
 	
 	if Global.player_alive:
 		is_flying_chase = true
-	elif Global.player_alive:
-		is_flying_chase = false	
+	elif not Global.player_alive:
+		is_flying_chase = false
 	
 	animation()
 	
@@ -55,7 +55,7 @@ func animation():
 		if dir.x == -1:
 			animated_sprite.flip_h = true
 		elif dir.x == 1:
-			animated_sprite.flip_h = false	
+			animated_sprite.flip_h = false
 	elif not dead and taking_damage:
 		animated_sprite.play("Hurt")
 		await get_tree().create_timer(0.8).timeout

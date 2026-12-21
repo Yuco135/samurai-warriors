@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://daae3uogm7o72"]
 
 [ext_resource type="Texture2D" uid="uid://dfe73yevyl2hf" path="res://Art/demon_slime_FREE_v1.0_288x160_spritesheet.png" id="1_0vrog"]
+[ext_resource type="Script" uid="uid://c2n6lm5e510jd" path="res://devil_boss.gd" id="1_x6akt"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_x6akt"]
 atlas = ExtResource("1_0vrog")
@@ -460,11 +461,12 @@ size = Vector2(61, 85)
 size = Vector2(48, 71)
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1966764690]
+script = ExtResource("1_x6akt")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=11764694]
 sprite_frames = SubResource("SpriteFrames_3sy6q")
-animation = &"Attack"
-frame = 9
+animation = &"Death"
+frame_progress = 0.80442446
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=368510971]
 position = Vector2(2.5, 41)
@@ -476,10 +478,10 @@ shape = SubResource("RectangleShape2D_bp5kt")
 position = Vector2(2.5, 41)
 shape = SubResource("RectangleShape2D_w11f4")
 
-[node name="Area2D" type="Area2D" parent="." unique_id=2139449269]
+[node name="deal_damage" type="Area2D" parent="." unique_id=2139449269]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=216872060]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="deal_damage" unique_id=216872060]
 position = Vector2(-92, 43.5)
 shape = SubResource("RectangleShape2D_3sy6q")
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D" unique_id=21160403]
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="deal_damage" unique_id=21160403]

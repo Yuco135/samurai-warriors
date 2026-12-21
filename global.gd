@@ -9,3 +9,6 @@ var player_damage_amount: int
 
 var flying_damage_zone = Area2D
 var flying_damage_amount: int
+
+var demon_boss_damage_zone = Area2D
+var demon_boss_damage_amount: int
