@@ -1,6 +1,6 @@
 extends Node
 
-var player_body = CharacterBody2D
+var player_body = Player
 var player_weapon_equip = true
 
 var player_alive = false

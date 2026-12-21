@@ -22,6 +22,8 @@ var can_take_damage = true
 var taking_damage = false
 var dead = false
 
+var spawn_point = Vector2(600, 400)
+
 func _enter_tree() -> void:
 	set_multiplayer_authority(int(name))
 
@@ -30,6 +32,7 @@ func _ready() -> void:
 	print(name, " authority: ", get_multiplayer_authority(), " | I am: ", multiplayer.get_unique_id())
 	
 	if is_multiplayer_authority():
+		global_position = spawn_point
 		$Camera2D.make_current()
 		Global.player_body = self 
 		Global.player_alive = true
@@ -104,11 +107,14 @@ func _physics_process(delta: float) -> void:
 		check_hitbox()
 	move_and_slide()
 	
-	sync_pos.rpc(global_position)
+	sync_pos.rpc(global_position, animated_sprite.animation, animated_sprite.flip_h)
 	
 @rpc("authority", "call_remote", "unreliable")
-func sync_pos(pos: Vector2):
+func sync_pos(pos: Vector2, anim: String, flip: bool):
 	global_position = pos
+	animated_sprite.flip_h = flip
+	if animated_sprite.animation != anim or not animated_sprite.is_playing():
+		animated_sprite.play(anim)
 
 	
 	
