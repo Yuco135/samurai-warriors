@@ -36,6 +36,8 @@ func _ready() -> void:
 		$Camera2D.make_current()
 		Global.player_body = self 
 		Global.player_alive = true
+		
+	add_to_group("Players")
 
 func _physics_process(delta: float) -> void:
 	if not is_multiplayer_authority():
