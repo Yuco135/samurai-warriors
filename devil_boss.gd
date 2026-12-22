@@ -59,3 +59,31 @@ func animation():
 		is_roaming = false
 		animated_sprite.play("Death")
 		await get_tree().create_timer(2.5).timeout
+		self.queue_free()
+		set_collision_layer_value(1, true)
+		set_collision_layer_value(2, false)
+		set_collision_mask_value(1, true)
+		set_collision_mask_value(2, false)
+
+
+func _on_timer_timeout() -> void:
+	$Timer.wait_time = choose([0.5, 0.8])
+	if not chasing_player:
+		dir = choose([Vector2.RIGHT, Vector2.UP, Vector2.LEFT, Vector2.DOWN])
+		
+func choose(array):
+	array.shuffle
+	return array.front()
+
+func _on_hitbox_area_entered(area: Area2D) -> void:
+	if area == Global.player_damage_zone:
+		var damage = Global.player_damage_amount
+		take_damage(damage)
+		
+func take_damage(damage):
+	health -= damage
+	taking_damage = true
+	if health <= 0:
+		health = 0
+		dead = true
+	print("The boss's health is ", health)

@@ -3,11 +3,13 @@ extends CharacterBody2D
 class_name flying_enemy
 
 
+
 var SPEED = 30.0
 var dir: Vector2
 
 var is_flying_chase = false
-var player = Player
+var player: CharacterBody2D = null
+var player_target: CharacterBody2D
 
 var health = 50
 var dead = false
@@ -18,9 +20,12 @@ var is_roaming: bool
 var dealing_damage = 20
 
 
-func _process(delta: float) -> void:
+
+func _ready() -> void:
 	Global.flying_damage_amount = dealing_damage
 	Global.flying_damage_zone = $deal_damage
+
+func _process(delta: float) -> void:
 	
 	if Global.player_alive:
 		is_flying_chase = true
@@ -31,16 +36,24 @@ func _process(delta: float) -> void:
 	
 func _physics_process(delta: float) -> void:
 	player = Global.player_body
+	var player_valid := is_instance_valid(player)
+	
+	if not multiplayer.is_server():
+		return
+	
 	if not dead:
 		is_roaming = true
-		if not taking_damage and is_flying_chase and Global.player_alive:
+		if not taking_damage and is_flying_chase and Global.player_alive and player_target:
 			velocity = position.direction_to(player.position) * SPEED
-			dir.x = abs(velocity.x) / velocity.x
+			if velocity.x != 0:
+				dir.x =sign(velocity.x)
 		elif taking_damage:
-			var knockback_dir = position.direction_to(player.position) * -10
-			velocity = knockback_dir
-		
-		elif not is_flying_chase:
+			if player_target:
+				var knockback_dir = position.direction_to(player.position) * -10
+				velocity = knockback_dir
+			else:
+				velocity = Vector2.ZERO
+		else:
 			velocity += dir * SPEED * delta
 	elif dead:
 		velocity.y += 10 * delta

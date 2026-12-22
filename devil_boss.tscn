@@ -465,8 +465,8 @@ script = ExtResource("1_x6akt")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=11764694]
 sprite_frames = SubResource("SpriteFrames_3sy6q")
-animation = &"Death"
-frame_progress = 0.80442446
+animation = &"Attack"
+frame_progress = 0.6774192
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=368510971]
 position = Vector2(2.5, 41)
@@ -475,7 +475,7 @@ shape = SubResource("RectangleShape2D_bp5kt")
 [node name="Hitbox" type="Area2D" parent="." unique_id=1690849813]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=112630775]
-position = Vector2(2.5, 41)
+position = Vector2(3, 41)
 shape = SubResource("RectangleShape2D_w11f4")
 
 [node name="deal_damage" type="Area2D" parent="." unique_id=2139449269]
@@ -483,5 +483,11 @@ shape = SubResource("RectangleShape2D_w11f4")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="deal_damage" unique_id=216872060]
 position = Vector2(-92, 43.5)
 shape = SubResource("RectangleShape2D_3sy6q")
+disabled = true
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="deal_damage" unique_id=21160403]
+
+[node name="Timer" type="Timer" parent="." unique_id=1087489099]
+
+[connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

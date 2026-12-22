@@ -416,10 +416,12 @@ position = Vector2(1, -3)
 shape = SubResource("CapsuleShape2D_w11f4")
 
 [node name="Health" type="Label" parent="." unique_id=474319475]
+light_mask = 4
+visibility_layer = 4
 offset_left = -282.0
-offset_top = -213.0
+offset_top = -221.0
 offset_right = -194.0
-offset_bottom = -190.0
+offset_bottom = -198.0
 text = "Health: 100"
 
 [node name="knockback timer" type="Timer" parent="." unique_id=2081945576]

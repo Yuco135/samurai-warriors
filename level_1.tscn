@@ -114,7 +114,7 @@ offset_bottom = 113.0
 text = "Client"
 
 [node name="flying_enemy" parent="." unique_id=491853228 instance=ExtResource("3_hn12h")]
-position = Vector2(26, 218)
+position = Vector2(471, 296)
 
 [connection signal="pressed" from="Multiplayer/Create Server" to="." method="_on_create_server_pressed"]
 [connection signal="pressed" from="Multiplayer/Create Client" to="." method="_on_create_client_pressed"]
