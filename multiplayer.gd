@@ -1,7 +1,7 @@
 extends Node
 
 const PORT = 4251
-const MAX_CLIENTS = 2
+const MAX_CLIENTS = 10
 
 var address: String = "LocalHost"
 
