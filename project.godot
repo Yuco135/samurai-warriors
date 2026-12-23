@@ -18,6 +18,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 Global="*uid://cu1fx7knx0qu3"
+HighLevelNetworkHandler="*uid://d4ef6y2wy4hj0"
 
 [display]
 

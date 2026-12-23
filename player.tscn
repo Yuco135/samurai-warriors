@@ -391,6 +391,11 @@ height = 69.246544
 radius = 13.0
 height = 50.0
 
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_b26j0"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+
 [node name="Player" type="CharacterBody2D" unique_id=1224726365]
 script = ExtResource("1_sweqy")
 
@@ -438,6 +443,9 @@ offset_top = -221.0
 offset_right = -194.0
 offset_bottom = -198.0
 text = "Health: 100"
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=65682237]
+replication_config = SubResource("SceneReplicationConfig_b26j0")
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="timeout" from="knockback timer" to="." method="_on_knockback_timer_timeout"]

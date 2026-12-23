@@ -2,7 +2,10 @@
 
 [ext_resource type="Texture2D" uid="uid://cypqskwpsko6o" path="res://Art/Files/Ground.png" id="1_3hls8"]
 [ext_resource type="PackedScene" uid="uid://b2w15qmnswrvk" path="res://flying_enemy.tscn" id="3_hn12h"]
-[ext_resource type="Script" uid="uid://c8nvalalrp6c0" path="res://multiplayer.gd" id="5_rka8t"]
+[ext_resource type="Script" uid="uid://c5trocd7h0nn0" path="res://high_level_multiplayer_spawner.gd" id="3_rka8t"]
+[ext_resource type="PackedScene" uid="uid://bnyghe8y5ldi5" path="res://player.tscn" id="4_5hph3"]
+[ext_resource type="PackedScene" uid="uid://cmqj8nvresuy6" path="res://Multiplayer/multiplayer_ui.tscn" id="5_5hph3"]
+[ext_resource type="Script" uid="uid://c8nvalalrp6c0" path="res://Multiplayer/multiplayer.gd" id="5_rka8t"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hbghi"]
 texture = ExtResource("1_3hls8")
@@ -95,27 +98,12 @@ polygon = PackedVector2Array(266, 414, 946, 417, 943, 140, 264, 141, 267, 412, 2
 [node name="Players" type="Node" parent="." unique_id=763543481]
 
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=742420790]
-_spawnable_scenes = PackedStringArray("uid://bnyghe8y5ldi5", "uid://flm1nn38utu")
-spawn_path = NodePath("../Players")
-
-[node name="Multiplayer" type="CanvasLayer" parent="." unique_id=2142443524]
-
-[node name="Create Server" type="Button" parent="Multiplayer" unique_id=115736975]
-offset_left = 1029.0
-offset_top = 12.0
-offset_right = 1142.0
-offset_bottom = 43.0
-text = "Create Server"
-
-[node name="Create Client" type="Button" parent="Multiplayer" unique_id=48846217]
-offset_left = 1059.0
-offset_top = 82.0
-offset_right = 1112.0
-offset_bottom = 113.0
-text = "Client"
+_spawnable_scenes = PackedStringArray("uid://bnyghe8y5ldi5")
+spawn_path = NodePath("..")
+script = ExtResource("3_rka8t")
+network_player = ExtResource("4_5hph3")
 
 [node name="flying_enemy" parent="." unique_id=491853228 instance=ExtResource("3_hn12h")]
 position = Vector2(471, 296)
 
-[connection signal="pressed" from="Multiplayer/Create Server" to="." method="_on_create_server_pressed"]
-[connection signal="pressed" from="Multiplayer/Create Client" to="." method="_on_create_client_pressed"]
+[node name="Multiplayer UI" parent="." unique_id=269146202 instance=ExtResource("5_5hph3")]
