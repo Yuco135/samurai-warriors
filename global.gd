@@ -3,7 +3,7 @@ extends Node
 var player_body: CharacterBody2D = null
 var player_weapon_equip = true
 
-var player_alive = false
+var player_alive = true
 var player_damage_zone: Area2D = null
 var player_damage_amount: int
 

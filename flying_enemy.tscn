@@ -211,7 +211,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_sxml0")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"Attack",
 "speed": 7.0
 }, {
@@ -275,7 +275,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_3odj5")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"Flying",
 "speed": 5.0
 }, {
@@ -292,7 +292,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_u7kvd")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"Hurt",
 "speed": 5.0
 }, {
@@ -321,7 +321,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gw3cx")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"Idle",
 "speed": 5.0
 }, {
@@ -350,7 +350,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_7t53t")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"Spawn",
 "speed": 5.0
 }]
@@ -372,8 +372,7 @@ script = ExtResource("1_hdbr1")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1345131748]
 sprite_frames = SubResource("SpriteFrames_3sy6q")
-animation = &"Idle"
-frame_progress = 0.23664027
+animation = &"Attack"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1391156170]
 position = Vector2(-2, 0)

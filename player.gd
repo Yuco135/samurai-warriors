@@ -25,11 +25,11 @@ var dead = false
 var spawn_point = Vector2(600, 400)
 
 func _enter_tree() -> void:
+	add_to_group("Players")
 	set_multiplayer_authority(int(name))
 
 func _ready() -> void:
 	$Camera2D.enabled = is_multiplayer_authority()
-	print(name, " authority: ", get_multiplayer_authority(), " | I am: ", multiplayer.get_unique_id())
 	
 	if is_multiplayer_authority():
 		global_position = spawn_point
@@ -37,7 +37,6 @@ func _ready() -> void:
 		Global.player_body = self 
 		Global.player_alive = true
 		
-	add_to_group("Players")
 
 func _physics_process(delta: float) -> void:
 	if not is_multiplayer_authority():
@@ -126,7 +125,6 @@ func handle_attack_anim(attack_type):
 		if current_attack:
 			var animation = str(attack_type, "_attack")
 			animated_sprite.play(animation)
-			print(animation)
 			toggle_damage_collision(attack_type)
 
 func _on_animated_sprite_2d_animation_finished() -> void:
