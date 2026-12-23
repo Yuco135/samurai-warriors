@@ -58,14 +58,6 @@ region = Rect2(800, 66, 200, 66)
 atlas = ExtResource("4_fqpan")
 region = Rect2(1000, 66, 200, 66)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_66ff5"]
-atlas = ExtResource("5_7gy1f")
-region = Rect2(0, 0, 200, 200)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_o4c0v"]
-atlas = ExtResource("5_7gy1f")
-region = Rect2(200, 0, 200, 200)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_1j1yk"]
 atlas = ExtResource("5_7gy1f")
 region = Rect2(400, 0, 200, 200)
@@ -81,14 +73,6 @@ region = Rect2(800, 0, 200, 200)
 [sub_resource type="AtlasTexture" id="AtlasTexture_opasm"]
 atlas = ExtResource("5_7gy1f")
 region = Rect2(1000, 0, 200, 200)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_y3neu"]
-atlas = ExtResource("6_uns0w")
-region = Rect2(0, 0, 200, 200)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_0p572"]
-atlas = ExtResource("6_uns0w")
-region = Rect2(200, 0, 200, 200)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_27lsu"]
 atlas = ExtResource("6_uns0w")
@@ -281,12 +265,6 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_66ff5")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_o4c0v")
-}, {
-"duration": 1.0,
 "texture": SubResource("AtlasTexture_1j1yk")
 }, {
 "duration": 1.0,
@@ -297,12 +275,6 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_opasm")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_y3neu")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_0p572")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_27lsu")
@@ -440,8 +412,8 @@ animations = [{
 size = Vector2(27, 50)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3sy6q"]
-radius = 13.0
-height = 62.0
+radius = 23.293938
+height = 76.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_w11f4"]
 radius = 13.0
@@ -453,32 +425,29 @@ script = ExtResource("1_2dedv")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2027541599]
 sprite_frames = SubResource("SpriteFrames_3sy6q")
 animation = &"double_attack"
+frame = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=977581743]
 position = Vector2(1.5, -3)
 shape = SubResource("RectangleShape2D_w11f4")
 
+[node name="Camera2D" type="Camera2D" parent="." unique_id=106068613]
+position = Vector2(0, -70)
+zoom = Vector2(2, 2)
+
 [node name="DealDamageZone" type="Area2D" parent="." unique_id=1699438548]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DealDamageZone" unique_id=1876433242]
-position = Vector2(66, -10)
+position = Vector2(54.000004, -21.000002)
+rotation = -1.0000737
 shape = SubResource("CapsuleShape2D_3sy6q")
 disabled = true
 
 [node name="player_hitbox" type="Area2D" parent="." unique_id=1323015487]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="player_hitbox" unique_id=269912482]
-position = Vector2(1, -3)
+position = Vector2(2, -3)
 shape = SubResource("CapsuleShape2D_w11f4")
-
-[node name="Health" type="Label" parent="." unique_id=474319475]
-light_mask = 2
-visibility_layer = 2
-offset_left = -282.0
-offset_top = -213.0
-offset_right = -194.0
-offset_bottom = -190.0
-text = "Health: 100"
 
 [node name="knockback timer" type="Timer" parent="." unique_id=2081945576]
 wait_time = 0.5
@@ -489,9 +458,14 @@ wait_time = 0.2
 
 [node name="dash_again" type="Timer" parent="." unique_id=180253025]
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=106068613]
-position = Vector2(0, -70)
-zoom = Vector2(2, 2)
+[node name="Health" type="Label" parent="." unique_id=474319475]
+light_mask = 2
+visibility_layer = 2
+offset_left = -282.0
+offset_top = -220.0
+offset_right = -194.0
+offset_bottom = -197.0
+text = "Health: 100"
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="timeout" from="knockback timer" to="." method="_on_knockback_timer_timeout"]

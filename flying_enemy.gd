@@ -120,6 +120,7 @@ func take_damage(damage) -> void:
 
 
 func _die() -> void:
+	print("You win")
 	set_collision_layer_value(1, false)
 	set_collision_mask_value(1, false)
 	await get_tree().create_timer(1.5).timeout

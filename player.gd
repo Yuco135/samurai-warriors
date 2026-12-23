@@ -24,6 +24,8 @@ var dead = false
 
 var spawn_point = Vector2(600, 400)
 
+var multiplayer_script = preload("res://multiplayer.gd")
+
 func _enter_tree() -> void:
 	add_to_group("Players")
 	set_multiplayer_authority(int(name))
@@ -36,6 +38,7 @@ func _ready() -> void:
 		$Camera2D.make_current()
 		Global.player_body = self 
 		Global.player_alive = true
+		
 		
 
 func _physics_process(delta: float) -> void:
@@ -144,6 +147,7 @@ func check_hitbox():
 		$Health.text = "Health: " + str(health)
 		print("health: ", health)
 		if health <= 0:
+			$Health.visible = false
 			health = 0
 			dead = true
 			Global.player_alive = false
@@ -154,7 +158,8 @@ func check_hitbox():
 			$Camera2D.zoom.y = 4
 			await get_tree().create_timer(2.5).timeout
 			self.queue_free()
-					
+			
+			
 					
 		taking_damage = true
 		animated_sprite.play("damage")

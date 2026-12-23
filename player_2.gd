@@ -149,12 +149,14 @@ func check_hitbox():
 			dead = true
 			Global.player_alive = false
 			velocity.x = 0
+			$Health.visible = false
 			animated_sprite.play("death")
 			await get_tree().create_timer(0.3).timeout
 			$Camera2D.zoom.x = 4
 			$Camera2D.zoom.y = 4
 			await get_tree().create_timer(2.5).timeout
 			self.queue_free()
+			
 					
 					
 		taking_damage = true
