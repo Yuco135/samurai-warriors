@@ -4,6 +4,7 @@ extends MultiplayerSpawner
 
 func _ready() -> void:
 	multiplayer.peer_connected.connect(spawn_player)
+	HighLevelNetworkHandler.server_started.connect(spawn_player.bind(1))
 	
 func spawn_player(id: int) -> void:
 	if not multiplayer.is_server():

@@ -419,7 +419,7 @@ height = 76.0
 radius = 13.0
 height = 50.0
 
-[node name="Player" type="CharacterBody2D" unique_id=1224726365]
+[node name="Player2" type="CharacterBody2D" unique_id=1224726365]
 script = ExtResource("1_2dedv")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2027541599]

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b2w15qmnswrvk"]
 
-[ext_resource type="Script" uid="uid://dhsbeby451sfy" path="res://flying_enemy.gd" id="1_hdbr1"]
+[ext_resource type="Script" uid="uid://dhsbeby451sfy" path="res://Enemies/flying_enemy.gd" id="1_hdbr1"]
 [ext_resource type="Texture2D" uid="uid://died61viuskvb" path="res://Art/PixelBestiaryDemonsFire/02_Imps_Flame_Skulls/flame_skull_attack_32_32x32_7f.png" id="2_6ph6s"]
 [ext_resource type="Texture2D" uid="uid://bixn3ulc7y74l" path="res://Art/PixelBestiaryDemonsFire/02_Imps_Flame_Skulls/flame_skull_death_32_32x32_10f.png" id="3_hdbr1"]
 [ext_resource type="Texture2D" uid="uid://cjht68gr8n11x" path="res://Art/PixelBestiaryDemonsFire/02_Imps_Flame_Skulls/flame_skull_idle_32_32x32_8f.png" id="4_h68hl"]
