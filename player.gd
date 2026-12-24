@@ -142,6 +142,7 @@ func check_hitbox():
 			
 	if can_take_damage and damage != 0 and health > 0:
 		health -= damage
+		sync_health.rpc(health)
 		$Health.text = "Health: " + str(health)
 		print("health: ", health)
 		if health <= 0:
@@ -194,7 +195,9 @@ func set_damage(attack_type):
 		current_damage_to_deal = 16
 	Global.player_damage_amount = current_damage_to_deal
 
-
+@rpc("authority", "call_remote", "reliable")
+func sync_health(value: int) -> void:
+	health = value
 
 func _on_knockback_timer_timeout() -> void:
 	var direction := Input.get_axis("Left", "Right")

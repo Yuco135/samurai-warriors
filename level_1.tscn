@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://c5trocd7h0nn0" path="res://Multiplayer/high_level_multiplayer_spawner.gd" id="3_rka8t"]
 [ext_resource type="PackedScene" uid="uid://bnyghe8y5ldi5" path="res://player.tscn" id="4_5hph3"]
 [ext_resource type="PackedScene" uid="uid://cmqj8nvresuy6" path="res://Multiplayer/multiplayer_ui.tscn" id="5_5hph3"]
+[ext_resource type="PackedScene" uid="uid://b2w15qmnswrvk" path="res://Enemies/flying_enemy.tscn" id="5_rka8t"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hbghi"]
 texture = ExtResource("1_3hls8")
@@ -101,3 +102,6 @@ script = ExtResource("3_rka8t")
 network_player = ExtResource("4_5hph3")
 
 [node name="Multiplayer UI" parent="." unique_id=269146202 instance=ExtResource("5_5hph3")]
+
+[node name="flying_enemy" parent="." unique_id=491853228 instance=ExtResource("5_rka8t")]
+position = Vector2(433, 262)

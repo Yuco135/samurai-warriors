@@ -10,6 +10,8 @@ var dead = false
 var taking_damage = false
 var dealing_damage = 20
 
+var aggro_range := 600.0
+var pefer_low_health := true
 
 func _ready() -> void:
 	Global.flying_damage_amount = dealing_damage
@@ -21,7 +23,7 @@ func _physics_process(delta: float) -> void:
 	if not multiplayer.is_server():
 		return
 
-	var target := get_nearest_player()
+	var target := get_target_player()
 
 	if dead:
 		velocity.y += 10 * delta
@@ -45,20 +47,45 @@ func _physics_process(delta: float) -> void:
 	_apply_visuals(anim, dir.x < 0)
 
 
-func get_nearest_player() -> Node2D:
-	var nearest: Node2D = null
-	var best := INF
+func get_target_player() -> Node2D:
 	var container := get_tree().current_scene.get_node_or_null("Players")
 	if container == null:
 		return null
+		
+	var alive: Array[Node2D] = []
 	for p in container.get_children():
-		if p.get("dead") == true:
+		if not is_instance_valid(p) or p.get("dead") == true:
 			continue
-		var d := global_position.distance_to(p.global_position)
-		if d < best:
-			best = d
-			nearest = p
-	return nearest
+		alive.append(p)
+	
+	if alive.is_empty():
+		return null
+	
+	var closest: Node2D = alive[0]
+	var closest_dist := INF
+	for p in alive:
+		var d:= global_position.distance_to(p.global_position)
+		if d < closest_dist:
+			closest_dist = d
+			closest = p
+			
+	if not pefer_low_health:
+		return closest
+	
+	var weakest: Node2D = null
+	for p in alive:
+		if global_position.distance_to(p.global_position) > aggro_range:
+			continue
+		if weakest == null:
+			weakest = p
+		elif p.health < weakest.health:
+			weakest = p
+		elif p.health < weakest.health:
+			if global_position.distance_to(p.global_position) < global_position.distance_to(weakest.global_position):
+				weakest = p
+		
+	return weakest if weakest != null else closest
+		
 
 
 @rpc("authority", "call_remote", "unreliable")
@@ -78,7 +105,7 @@ func _on_timer_timeout() -> void:
 	if not multiplayer.is_server():
 		return
 	$Timer.wait_time = choose([0.5, 0.8])
-	if get_nearest_player() == null:
+	if get_target_player() == null:
 		dir = choose([Vector2.RIGHT, Vector2.UP, Vector2.LEFT, Vector2.DOWN])
 
 
