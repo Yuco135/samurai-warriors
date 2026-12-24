@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bnyghe8y5ldi5"]
 
 [ext_resource type="Texture2D" uid="uid://jqldhxruid5y" path="res://Art/TheDarkRedOne/Jump.png" id="1_hqtel"]
-[ext_resource type="Script" uid="uid://dp6ts6v3p21lw" path="res://player.gd" id="1_sweqy"]
+[ext_resource type="Script" uid="uid://dp6ts6v3p21lw" path="res://Essentials/player.gd" id="1_sweqy"]
 [ext_resource type="Texture2D" uid="uid://dokdoafynhmpw" path="res://Art/TheDarkRedOne/Attack1.png" id="2_sweqy"]
 [ext_resource type="Texture2D" uid="uid://chimulkjs0gkr" path="res://Art/TheDarkRedOne/Idle.png" id="3_2hs0m"]
 [ext_resource type="Texture2D" uid="uid://cdaogxogh1fca" path="res://Art/TheDarkRedOne/Attack2.png" id="3_b26j0"]

@@ -1,13 +1,13 @@
 [gd_scene format=4 uid="uid://bcqptha6dboak"]
 
-[ext_resource type="Texture2D" uid="uid://cypqskwpsko6o" path="res://Art/Files/Ground.png" id="1_3hls8"]
-[ext_resource type="Script" uid="uid://c5trocd7h0nn0" path="res://Multiplayer/high_level_multiplayer_spawner.gd" id="3_rka8t"]
-[ext_resource type="PackedScene" uid="uid://bnyghe8y5ldi5" path="res://player.tscn" id="4_5hph3"]
-[ext_resource type="PackedScene" uid="uid://cmqj8nvresuy6" path="res://Multiplayer/multiplayer_ui.tscn" id="5_5hph3"]
-[ext_resource type="PackedScene" uid="uid://b2w15qmnswrvk" path="res://Enemies/flying_enemy.tscn" id="5_rka8t"]
+[ext_resource type="Texture2D" uid="uid://cypqskwpsko6o" path="res://Art/Files/Ground.png" id="1_jgb20"]
+[ext_resource type="Script" uid="uid://c5trocd7h0nn0" path="res://Multiplayer/high_level_multiplayer_spawner.gd" id="2_xldjb"]
+[ext_resource type="PackedScene" uid="uid://bnyghe8y5ldi5" path="res://Essentials/player.tscn" id="3_7ibar"]
+[ext_resource type="PackedScene" uid="uid://cmqj8nvresuy6" path="res://Multiplayer/multiplayer_ui.tscn" id="4_n36qv"]
+[ext_resource type="PackedScene" uid="uid://b2w15qmnswrvk" path="res://Enemies/flying_enemy.tscn" id="5_sjhr3"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hbghi"]
-texture = ExtResource("1_3hls8")
+texture = ExtResource("1_jgb20")
 0:9/0 = 0
 1:9/0 = 0
 2:9/0 = 0
@@ -98,10 +98,10 @@ polygon = PackedVector2Array(266, 414, 946, 417, 943, 140, 264, 141, 267, 412, 2
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=742420790]
 _spawnable_scenes = PackedStringArray("uid://bnyghe8y5ldi5")
 spawn_path = NodePath("..")
-script = ExtResource("3_rka8t")
-network_player = ExtResource("4_5hph3")
+script = ExtResource("2_xldjb")
+network_player = ExtResource("3_7ibar")
 
-[node name="Multiplayer UI" parent="." unique_id=269146202 instance=ExtResource("5_5hph3")]
+[node name="Multiplayer UI" parent="." unique_id=269146202 instance=ExtResource("4_n36qv")]
 
-[node name="flying_enemy" parent="." unique_id=491853228 instance=ExtResource("5_rka8t")]
+[node name="flying_enemy" parent="." unique_id=491853228 instance=ExtResource("5_sjhr3")]
 position = Vector2(433, 262)
