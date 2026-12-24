@@ -93,7 +93,7 @@ collision_mask = 2
 position = Vector2(0, 18)
 polygon = PackedVector2Array(266, 414, 946, 417, 943, 140, 264, 141, 267, 412, 220, 409, 240, 100, 961, 118, 977, 425, 707, 452)
 
-[node name="Players" type="Node" parent="." unique_id=763543481]
+[node name="players" type="Node" parent="." unique_id=763543481]
 
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=742420790]
 _spawnable_scenes = PackedStringArray("uid://bnyghe8y5ldi5")

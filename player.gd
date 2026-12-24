@@ -26,6 +26,7 @@ var spawn_point = Vector2(600, 400)
 
 
 func _enter_tree() -> void:
+	add_to_group("players")
 	set_multiplayer_authority(name.to_int())
 
 func _ready() -> void:

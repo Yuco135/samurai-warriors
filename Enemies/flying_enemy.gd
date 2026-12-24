@@ -24,7 +24,6 @@ func _physics_process(delta: float) -> void:
 		return
 
 	var target := get_target_player()
-
 	if dead:
 		velocity.y += 10 * delta
 		velocity.x = 0
@@ -48,12 +47,12 @@ func _physics_process(delta: float) -> void:
 
 
 func get_target_player() -> Node2D:
-	var container := get_tree().current_scene.get_node_or_null("Players")
+	var container := get_tree().current_scene.get_node_or_null("players")
 	if container == null:
 		return null
 		
 	var alive: Array[Node2D] = []
-	for p in container.get_children():
+	for p in get_tree().get_nodes_in_group("players"):
 		if not is_instance_valid(p) or p.get("dead") == true:
 			continue
 		alive.append(p)
