@@ -31,6 +31,7 @@ func _enter_tree() -> void:
 
 func _ready() -> void:
 	$Camera2D.enabled = is_multiplayer_authority()
+	$Health.visible = is_multiplayer_authority()
 	
 	if is_multiplayer_authority():
 		global_position = spawn_point
