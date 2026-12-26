@@ -408,7 +408,7 @@ position = Vector2(1.5, -3)
 shape = SubResource("RectangleShape2D_w11f4")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=106068613]
-position = Vector2(0, -70)
+position = Vector2(0, -124)
 zoom = Vector2(2, 2)
 
 [node name="DealDamageZone" type="Area2D" parent="." unique_id=1699438548]
@@ -438,9 +438,9 @@ wait_time = 0.2
 light_mask = 4
 visibility_layer = 4
 offset_left = -282.0
-offset_top = -221.0
+offset_top = -239.0
 offset_right = -194.0
-offset_bottom = -198.0
+offset_bottom = -216.0
 text = "Health: 100"
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=65682237]
