@@ -13,6 +13,8 @@ var dealing_damage = 20
 var aggro_range := 600.0
 var pefer_low_health := true
 
+var fighting = false
+
 func _ready() -> void:
 	Global.flying_damage_amount = dealing_damage
 	Global.flying_damage_zone = $deal_damage
@@ -27,21 +29,22 @@ func _physics_process(delta: float) -> void:
 	if dead:
 		velocity.y += 10 * delta
 		velocity.x = 0
-	elif taking_damage:
-		if target:
-			velocity = global_position.direction_to(target.global_position) * -10
-		else:
-			velocity = Vector2.ZERO
-	elif target:
-		velocity = global_position.direction_to(target.global_position) * SPEED
-		if velocity.x != 0:
-			dir.x = sign(velocity.x)
+	if fighting:
+		if taking_damage:
+			if target:
+				velocity = global_position.direction_to(target.global_position) * -10
+			else:
+				velocity = Vector2.ZERO
+		elif target:
+			velocity = global_position.direction_to(target.global_position) * SPEED
+			if velocity.x != 0:
+				dir.x = sign(velocity.x)
 	else:
 		velocity += dir * SPEED * delta
 
 	move_and_slide()
 
-	var anim := "Death" if dead else ("Hurt" if taking_damage else "Flying")
+	var anim := "Death" if dead else ("Hurt" if taking_damage else "Idle")
 	sync_state.rpc(global_position, anim, dir.x < 0)
 	_apply_visuals(anim, dir.x < 0)
 
@@ -147,6 +150,8 @@ func take_damage(damage) -> void:
 
 func _die() -> void:
 	print("You win")
+	velocity.x = 0
+	velocity.y = 0
 	set_collision_layer_value(1, false)
 	set_collision_mask_value(1, false)
 	await get_tree().create_timer(1.5).timeout
@@ -156,3 +161,7 @@ func _die() -> void:
 @rpc("authority", "call_local", "reliable")
 func remove_enemy() -> void:
 	queue_free()
+
+
+func _on_start_fight_area_entered(area: Area2D) -> void:
+	fighting = true

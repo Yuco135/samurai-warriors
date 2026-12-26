@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bnyghe8y5ldi5" path="res://Essentials/player.tscn" id="3_7ibar"]
 [ext_resource type="PackedScene" uid="uid://cmqj8nvresuy6" path="res://Multiplayer/multiplayer_ui.tscn" id="4_n36qv"]
 [ext_resource type="PackedScene" uid="uid://b2w15qmnswrvk" path="res://Enemies/flying_enemy.tscn" id="5_sjhr3"]
+[ext_resource type="PackedScene" uid="uid://daae3uogm7o72" path="res://Enemies/devil_boss.tscn" id="6_xldjb"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hbghi"]
 texture = ExtResource("1_jgb20")
@@ -104,4 +105,8 @@ network_player = ExtResource("3_7ibar")
 [node name="Multiplayer UI" parent="." unique_id=269146202 instance=ExtResource("4_n36qv")]
 
 [node name="flying_enemy" parent="." unique_id=491853228 instance=ExtResource("5_sjhr3")]
-position = Vector2(433, 262)
+visible = false
+position = Vector2(433, -46)
+
+[node name="CharacterBody2D" parent="." unique_id=1966764690 instance=ExtResource("6_xldjb")]
+position = Vector2(711, 278)

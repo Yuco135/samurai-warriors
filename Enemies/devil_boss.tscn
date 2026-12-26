@@ -291,7 +291,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_4np2v")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"Attack",
 "speed": 5.0
 }, {
@@ -362,7 +362,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_rg00s")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"Death",
 "speed": 6.0
 }, {
@@ -382,7 +382,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_wdmvi")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"Hurt",
 "speed": 5.0
 }, {
@@ -405,7 +405,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_euf2i")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"Idle",
 "speed": 5.0
 }, {
@@ -446,7 +446,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_sthyu")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"Walk",
 "speed": 5.0
 }]
@@ -460,13 +460,18 @@ size = Vector2(61, 85)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3sy6q"]
 size = Vector2(48, 71)
 
-[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1966764690]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7ibar"]
+size = Vector2(80, 90)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_38how"]
+size = Vector2(406, 214.5)
+
+[node name="Devil_boss" type="CharacterBody2D" unique_id=1966764690]
 script = ExtResource("1_3s44g")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=11764694]
 sprite_frames = SubResource("SpriteFrames_3sy6q")
 animation = &"Attack"
-frame_progress = 0.6774192
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=368510971]
 position = Vector2(2.5, 41)
@@ -486,8 +491,18 @@ shape = SubResource("RectangleShape2D_3sy6q")
 disabled = true
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="deal_damage" unique_id=21160403]
+position = Vector2(4, 41)
+shape = SubResource("RectangleShape2D_7ibar")
 
 [node name="Timer" type="Timer" parent="." unique_id=1087489099]
 
+[node name="StartFight" type="Area2D" parent="." unique_id=1393458815]
+position = Vector2(-37, 68)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StartFight" unique_id=5373491]
+position = Vector2(25, -54)
+shape = SubResource("RectangleShape2D_38how")
+
 [connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="area_entered" from="StartFight" to="." method="_on_start_fight_area_entered"]
