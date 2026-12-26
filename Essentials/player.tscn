@@ -401,8 +401,7 @@ script = ExtResource("1_sweqy")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2027541599]
 sprite_frames = SubResource("SpriteFrames_3sy6q")
-animation = &"double_attack"
-frame = 2
+animation = &"death"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=977581743]
 position = Vector2(1.5, -3)

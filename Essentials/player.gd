@@ -149,11 +149,10 @@ func check_hitbox():
 		print("health: ", health)
 		if health <= 0:
 			$Health.visible = false
+			sync_death.rpc()
 			health = 0
-			dead = true
 			Global.player_alive = false
 			velocity.x = 0
-			animated_sprite.play("death")
 			await get_tree().create_timer(0.3).timeout
 			$Camera2D.zoom.x = 4
 			$Camera2D.zoom.y = 4
@@ -200,6 +199,11 @@ func set_damage(attack_type):
 @rpc("authority", "call_remote", "reliable")
 func sync_health(value: int) -> void:
 	health = value
+	
+@rpc("authority", "call_local", "reliable")
+func sync_death() -> void:
+	dead = true
+	animated_sprite.play("death")
 
 func _on_knockback_timer_timeout() -> void:
 	var direction := Input.get_axis("Left", "Right")
