@@ -2,6 +2,8 @@ extends CharacterBody2D
 
 class_name devil_boss
 
+const GRAVITY = 900.0
+
 var SPEED = 30.0
 var dir: Vector2 = Vector2.RIGHT
 
@@ -13,11 +15,9 @@ var dealing_damage = 20
 var aggro_range := 600.0
 var pefer_low_health := true
 
-var fighting = false
-
 func _ready() -> void:
-	Global.flying_damage_amount = dealing_damage
-	Global.flying_damage_zone = $deal_damage
+	Global.demon_boss_damage_amount = dealing_damage
+	Global.demon_boss_damage_zone = $deal_damage
 
 
 func _physics_process(delta: float) -> void:
@@ -25,22 +25,29 @@ func _physics_process(delta: float) -> void:
 	if not multiplayer.is_server():
 		return
 
+	if not is_on_floor():
+		velocity.y += GRAVITY * delta
+	else:
+		velocity.y = 0.0
+
 	var target := get_target_player()
 	if dead:
-		velocity.y += 10 * delta
 		velocity.x = 0
-	if fighting:
-		if taking_damage:
-			if target:
-				velocity = global_position.direction_to(target.global_position) * -10
-			else:
-				velocity = Vector2.ZERO
-		elif target:
-			velocity = global_position.direction_to(target.global_position) * SPEED
-			if velocity.x != 0:
-				dir.x = sign(velocity.x)
+	elif taking_damage:
+		if target:
+			var away: float = -sign(target.global_position.x - global_position.x)
+			velocity.x = away * 10.0
+		else:
+			velocity = Vector2.ZERO
+	elif target:
+		var dx: float = target.global_position.x - global_position.x
+		if abs(dx) > 5.0:
+			dir.x = sign(dx)
+			velocity.x = dir.x * SPEED
+		else: 
+			velocity.x = 0.0
 	else:
-		velocity += dir * SPEED * delta
+		velocity.x += dir.x * SPEED
 
 	move_and_slide()
 
@@ -48,12 +55,19 @@ func _physics_process(delta: float) -> void:
 	sync_state.rpc(global_position, anim, dir.x < 0)
 	_apply_visuals(anim, dir.x < 0)
 
+@rpc("authority", "call_remote", "unreliable")
+func sync_state(pos: Vector2, anim: String, flip: bool) -> void:
+	global_position = pos
+	_apply_visuals(anim, flip)
+
+
+func _apply_visuals(anim: String, flip: bool) -> void:
+	var sprite: AnimatedSprite2D = $AnimatedSprite2D
+	sprite.flip_h = flip
+	if sprite.animation != anim or not sprite.is_playing():
+		sprite.play(anim)
 
 func get_target_player() -> Node2D:
-	var container := get_tree().current_scene.get_node_or_null("players")
-	if container == null:
-		return null
-		
 	var alive: Array[Node2D] = []
 	for p in get_tree().get_nodes_in_group("players"):
 		if not is_instance_valid(p) or p.get("dead") == true:
@@ -80,7 +94,7 @@ func get_target_player() -> Node2D:
 			continue
 		if weakest == null:
 			weakest = p
-		elif p.health < weakest.health:
+		elif p.health == weakest.health:
 			weakest = p
 		elif p.health < weakest.health:
 			if global_position.distance_to(p.global_position) < global_position.distance_to(weakest.global_position):
@@ -90,26 +104,12 @@ func get_target_player() -> Node2D:
 		
 
 
-@rpc("authority", "call_remote", "unreliable")
-func sync_state(pos: Vector2, anim: String, flip: bool) -> void:
-	global_position = pos
-	_apply_visuals(anim, flip)
 
 
-func _apply_visuals(anim: String, flip: bool) -> void:
-	var sprite: AnimatedSprite2D = $AnimatedSprite2D
-	sprite.flip_h = flip
-	if sprite.animation != anim or not sprite.is_playing():
-		sprite.play(anim)
-
-
-func _on_timer_timeout() -> void:
-	if not multiplayer.is_server():
-		return
-	$Timer.wait_time = choose([0.5, 0.8])
+func _on_dir_timer_timeout() -> void:if not multiplayer.is_server():
+	$dir_timer.wait_time = choose([0.5, 0.8])
 	if get_target_player() == null:
-		dir = choose([Vector2.RIGHT, Vector2.UP, Vector2.LEFT, Vector2.DOWN])
-
+		dir = choose([Vector2.RIGHT, Vector2.LEFT])
 
 func choose(array):
 	array.shuffle()
@@ -117,12 +117,10 @@ func choose(array):
 
 
 func _on_hitbox_area_entered(area: Area2D) -> void:
-	# Each peer only knows its own player's damage zone, so every peer checks
-	# its own attacks and reports them to the server.
 	if area == Global.player_damage_zone:
 		var damage = Global.player_damage_amount
 		if multiplayer.is_server():
-			take_damage(damage)
+			take_damage(damage, 1)
 		else:
 			request_damage.rpc_id(1, damage)
 
@@ -130,14 +128,15 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 @rpc("any_peer", "call_remote", "reliable")
 func request_damage(damage: int) -> void:
 	if multiplayer.is_server():
-		take_damage(damage)
+		take_damage(damage, multiplayer.get_remote_sender_id())
 
 
-func take_damage(damage) -> void:
+func take_damage(damage, attacker_id: int) -> void:
 	if dead:
 		return
 	health -= damage
-	print("flying enemy current health is ", health)
+	give_combo(attacker_id)
+	print("devil boss enemy current health is ", health)
 	if health <= 0:
 		health = 0
 		dead = true
@@ -146,12 +145,18 @@ func take_damage(damage) -> void:
 		taking_damage = true
 		await get_tree().create_timer(0.8).timeout
 		taking_damage = false
-
-
+		
+	
+	
+func give_combo(attacker_id: int) -> void:
+	if attacker_id == multiplayer.get_unique_id():
+		Global.add_combo()
+	else:
+		Global.add_combo.rpc_id(attacker_id)
+	
+	
 func _die() -> void:
 	print("You win")
-	velocity.x = 0
-	velocity.y = 0
 	set_collision_layer_value(1, false)
 	set_collision_mask_value(1, false)
 	await get_tree().create_timer(1.5).timeout
@@ -161,7 +166,3 @@ func _die() -> void:
 @rpc("authority", "call_local", "reliable")
 func remove_enemy() -> void:
 	queue_free()
-
-
-func _on_start_fight_area_entered(area: Area2D) -> void:
-	fighting = true
