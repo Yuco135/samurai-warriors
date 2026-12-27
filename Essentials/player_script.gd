@@ -68,6 +68,7 @@ func _physics_process(delta: float) -> void:
 	
 	weapon_equip = Global.player_weapon_equip
 	Global.player_damage_zone = deal_damage_zone
+	Global.player_hitbox_area = $player_hitbox
 
 	# Add the gravity.
 	

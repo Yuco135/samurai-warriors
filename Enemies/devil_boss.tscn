@@ -195,10 +195,6 @@ region = Rect2(1152, 0, 288, 160)
 atlas = ExtResource("2_p4o8i")
 region = Rect2(1440, 0, 288, 160)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_gpq20"]
-atlas = ExtResource("2_p4o8i")
-region = Rect2(0, 160, 288, 160)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_5wg3s"]
 atlas = ExtResource("2_p4o8i")
 region = Rect2(288, 160, 288, 160)
@@ -206,6 +202,10 @@ region = Rect2(288, 160, 288, 160)
 [sub_resource type="AtlasTexture" id="AtlasTexture_hdgcx"]
 atlas = ExtResource("2_p4o8i")
 region = Rect2(576, 160, 288, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gpq20"]
+atlas = ExtResource("2_p4o8i")
+region = Rect2(0, 160, 288, 160)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dnj83"]
 atlas = ExtResource("2_p4o8i")
@@ -411,13 +411,13 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_gpq20")
-}, {
-"duration": 1.0,
 "texture": SubResource("AtlasTexture_5wg3s")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_hdgcx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gpq20")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_dnj83")
@@ -468,7 +468,7 @@ script = ExtResource("1_3s44g")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=11764694]
 sprite_frames = SubResource("SpriteFrames_3sy6q")
-animation = &"Attack"
+animation = &"Death"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=368510971]
 position = Vector2(2.5, 41)
@@ -485,7 +485,6 @@ shape = SubResource("RectangleShape2D_w11f4")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="deal_damage" unique_id=216872060]
 position = Vector2(-92, 43.5)
 shape = SubResource("RectangleShape2D_3sy6q")
-disabled = true
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="deal_damage" unique_id=21160403]
 position = Vector2(4, 41)
@@ -494,4 +493,5 @@ shape = SubResource("RectangleShape2D_7ibar")
 [node name="dir_timer" type="Timer" parent="." unique_id=1087489099]
 
 [connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]
+[connection signal="area_entered" from="deal_damage" to="." method="_on_deal_damage_area_entered"]
 [connection signal="timeout" from="dir_timer" to="." method="_on_dir_timer_timeout"]

@@ -148,4 +148,4 @@ scale = Vector2(1.9050992, 2.0277777)
 texture = ExtResource("12_vtx6q")
 
 [node name="Devil_boss" parent="." unique_id=1966764690 instance=ExtResource("6_xldjb")]
-position = Vector2(328, 368)
+position = Vector2(328, 370)

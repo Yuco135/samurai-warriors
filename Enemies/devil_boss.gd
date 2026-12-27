@@ -3,17 +3,22 @@ extends CharacterBody2D
 class_name devil_boss
 
 const GRAVITY = 900.0
-
 var SPEED = 30.0
 var dir: Vector2 = Vector2.RIGHT
 
 var health = 50
 var dead = false
+
+@onready var deal_damage_zone = $deal_damage
 var taking_damage = false
 var dealing_damage = 20
+var current_attack = false
+var is_dealing_damage = false
 
 var aggro_range := 600.0
 var pefer_low_health := true
+var player_in_range = false
+
 
 func _ready() -> void:
 	Global.demon_boss_damage_amount = dealing_damage
@@ -47,14 +52,30 @@ func _physics_process(delta: float) -> void:
 		else: 
 			velocity.x = 0.0
 	else:
-		velocity.x += dir.x * SPEED
+		velocity.x = dir.x * SPEED
+
 
 	move_and_slide()
+	
+	if is_on_wall() and target == null:
+		dir.x *= -1
+	
+	var anim := get_current_anim()
+	sync_state.rpc(global_position, anim, dir.x > 0)
+	_apply_visuals(anim, dir.x > 0)
 
-	var anim := "Death" if dead else ("Hurt" if taking_damage else "Idle")
-	sync_state.rpc(global_position, anim, dir.x < 0)
-	_apply_visuals(anim, dir.x < 0)
 
+func get_current_anim() -> String:
+	if dead:
+		return "Death"
+	elif is_dealing_damage:
+		velocity.x = 0.0
+		return "Attack"
+	elif taking_damage:
+		return "Hurt"
+	return "Walk"
+	
+	
 @rpc("authority", "call_remote", "unreliable")
 func sync_state(pos: Vector2, anim: String, flip: bool) -> void:
 	global_position = pos
@@ -64,6 +85,7 @@ func sync_state(pos: Vector2, anim: String, flip: bool) -> void:
 func _apply_visuals(anim: String, flip: bool) -> void:
 	var sprite: AnimatedSprite2D = $AnimatedSprite2D
 	sprite.flip_h = flip
+	
 	if sprite.animation != anim or not sprite.is_playing():
 		sprite.play(anim)
 
@@ -94,9 +116,9 @@ func get_target_player() -> Node2D:
 			continue
 		if weakest == null:
 			weakest = p
-		elif p.health == weakest.health:
+		elif p.health > weakest.health:
 			weakest = p
-		elif p.health < weakest.health:
+		elif p.health == weakest.health:
 			if global_position.distance_to(p.global_position) < global_position.distance_to(weakest.global_position):
 				weakest = p
 		
@@ -106,7 +128,9 @@ func get_target_player() -> Node2D:
 
 
 
-func _on_dir_timer_timeout() -> void:if not multiplayer.is_server():
+func _on_dir_timer_timeout() -> void:
+	if not multiplayer.is_server():
+		return
 	$dir_timer.wait_time = choose([0.5, 0.8])
 	if get_target_player() == null:
 		dir = choose([Vector2.RIGHT, Vector2.LEFT])
@@ -157,12 +181,19 @@ func give_combo(attacker_id: int) -> void:
 	
 func _die() -> void:
 	print("You win")
-	set_collision_layer_value(1, false)
-	set_collision_mask_value(1, false)
-	await get_tree().create_timer(1.5).timeout
+	set_collision_layer_value(1, true)
+	set_collision_mask_value(1, true)
+	await get_tree().create_timer(3.5).timeout
 	remove_enemy.rpc()
 
 
 @rpc("authority", "call_local", "reliable")
 func remove_enemy() -> void:
 	queue_free()
+
+
+func _on_deal_damage_area_entered(area: Area2D) -> void:
+	if area == Global.player_hitbox_area:
+		is_dealing_damage = true
+		await get_tree().create_timer(3.0).timeout
+		is_dealing_damage = false

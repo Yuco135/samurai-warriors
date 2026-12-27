@@ -11,6 +11,7 @@ var player_weapon_equip = true
 var player_alive = true
 var player_damage_zone: Area2D = null
 var player_damage_amount: int
+var player_hitbox_area: Area2D = null
 
 var flying_damage_zone: Area2D = null
 var flying_damage_amount: int
