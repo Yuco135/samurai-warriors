@@ -10,11 +10,17 @@ var health = 50
 var dead = false
 
 @onready var deal_damage_zone = $deal_damage 
-@onready var sword_damage_zone = $sword_deal_damage/CollisionShape2D
+@onready var sword_damage_zone = $sword_deal_damage
+@onready var sword_damage_collision = $sword_deal_damage/CollisionShape2D
 @onready var sword_range = $sword_range
+
+
 const ATTACK_TIME := 3.0
 const ATTACK_COOLDOWN := 1.5
 var can_attack = true
+
+const SWORD_START_FRAME := 9
+const SWORD_END_FRAME := 12
 
 var taking_damage = false
 var dealing_damage = 20
@@ -29,7 +35,12 @@ var player_in_range = false
 func _ready() -> void:
 	Global.demon_boss_damage_amount = dealing_damage
 	Global.demon_boss_damage_zone = $deal_damage
+	Global.demon_boss_damage_zone = $sword_deal_damage
 	
+func _process(delta: float) -> void:
+	var sprite: AnimatedSprite2D = $AnimatedSprite2D
+	var active := sprite.animation == "Attack" and sprite.frame >= SWORD_START_FRAME and sprite.frame <= SWORD_END_FRAME and not dead 
+	sword_damage_collision.set_deferred("disabled", not active)
 
 
 func _physics_process(delta: float) -> void:
@@ -99,12 +110,13 @@ func _apply_visuals(anim: String, flip: bool) -> void:
 	
 	var fliping := -1 if flip else 1
 	deal_damage_zone.scale.x = fliping
-	sword_damage_zone.scale.x = -1 if flip else 1
+	sword_damage_zone.scale.x = fliping
 	sword_range.scale.x = fliping
 	
-	sword_damage_zone.set_deferred("disabled", not (anim == "Attack" and sprite.frame >= 9 and sprite.frame <= 12))
 	
-	if sprite.animation != anim or not sprite.is_playing():
+	if sprite.animation != anim:
+		sprite.play(anim)
+	elif anim != "Attack" and not sprite.is_playing():
 		sprite.play(anim)
 		
 func _player_in_sword_range():

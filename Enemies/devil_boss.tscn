@@ -464,7 +464,7 @@ size = Vector2(80, 90)
 size = Vector2(48, 71)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_38how"]
-size = Vector2(167, 90)
+size = Vector2(48, 71)
 
 [node name="Devil_boss" type="CharacterBody2D" unique_id=1966764690]
 script = ExtResource("1_3s44g")
@@ -499,7 +499,7 @@ disabled = true
 [node name="sword_range" type="Area2D" parent="." unique_id=744012731]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="sword_range" unique_id=896930887]
-position = Vector2(-40.5, 40)
+position = Vector2(-92, 43.5)
 shape = SubResource("RectangleShape2D_38how")
 
 [node name="dir_timer" type="Timer" parent="." unique_id=1087489099]

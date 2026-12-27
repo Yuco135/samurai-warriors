@@ -164,8 +164,10 @@ func check_hitbox():
 		var hitbox = hitbox_areas.front()
 		if hitbox.get_parent() is flying_enemy:
 			damage = Global.flying_damage_amount
+			
 		elif hitbox.get_parent() is devil_boss:
 			damage = Global.demon_boss_damage_amount
+			
 	if can_take_damage and damage != 0 and health > 0:
 		health -= damage
 		sync_health.rpc(health)
