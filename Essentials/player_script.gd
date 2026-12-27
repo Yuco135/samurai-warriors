@@ -17,7 +17,7 @@ var attack_type: String
 var current_attack = false
 var weapon_equip: bool
 
-var health = 100
+var health = 10000
 var can_take_damage = true
 var taking_damage = false
 var dead = false
@@ -41,6 +41,7 @@ func _ready() -> void:
 		$Camera2D.make_current()
 		Global.player_body = self 
 		Global.player_alive = true
+		Global.player_damage_zone = $player_hitbox
 		Global.combo_changed.connect(_on_combo_changed)
 		Global.combo_lost.connect(_on_combo_lost)
 	 	

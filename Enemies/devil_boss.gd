@@ -9,7 +9,13 @@ var dir: Vector2 = Vector2.RIGHT
 var health = 50
 var dead = false
 
-@onready var deal_damage_zone = $deal_damage
+@onready var deal_damage_zone = $deal_damage 
+@onready var sword_damage_zone = $sword_deal_damage/CollisionShape2D
+@onready var sword_range = $sword_range
+const ATTACK_TIME := 3.0
+const ATTACK_COOLDOWN := 1.5
+var can_attack = true
+
 var taking_damage = false
 var dealing_damage = 20
 var current_attack = false
@@ -23,6 +29,7 @@ var player_in_range = false
 func _ready() -> void:
 	Global.demon_boss_damage_amount = dealing_damage
 	Global.demon_boss_damage_zone = $deal_damage
+	
 
 
 func _physics_process(delta: float) -> void:
@@ -44,6 +51,8 @@ func _physics_process(delta: float) -> void:
 			velocity.x = away * 10.0
 		else:
 			velocity = Vector2.ZERO
+	elif is_dealing_damage:
+		velocity.x = 0.0
 	elif target:
 		var dx: float = target.global_position.x - global_position.x
 		if abs(dx) > 5.0:
@@ -60,6 +69,9 @@ func _physics_process(delta: float) -> void:
 	if is_on_wall() and target == null:
 		dir.x *= -1
 	
+	if can_attack and not taking_damage and not is_dealing_damage and not dead and _player_in_sword_range():
+		start_attack()
+	
 	var anim := get_current_anim()
 	sync_state.rpc(global_position, anim, dir.x > 0)
 	_apply_visuals(anim, dir.x > 0)
@@ -69,7 +81,6 @@ func get_current_anim() -> String:
 	if dead:
 		return "Death"
 	elif is_dealing_damage:
-		velocity.x = 0.0
 		return "Attack"
 	elif taking_damage:
 		return "Hurt"
@@ -86,9 +97,31 @@ func _apply_visuals(anim: String, flip: bool) -> void:
 	var sprite: AnimatedSprite2D = $AnimatedSprite2D
 	sprite.flip_h = flip
 	
+	var fliping := -1 if flip else 1
+	deal_damage_zone.scale.x = fliping
+	sword_damage_zone.scale.x = -1 if flip else 1
+	sword_range.scale.x = fliping
+	
+	sword_damage_zone.set_deferred("disabled", not (anim == "Attack" and sprite.frame >= 9 and sprite.frame <= 12))
+	
 	if sprite.animation != anim or not sprite.is_playing():
 		sprite.play(anim)
+		
+func _player_in_sword_range():
+	for a in sword_range.get_overlapping_areas():
+		var p = a.get_parent()
+		if p.is_in_group("players") and p.get("dead") != true:
+			return true
+	return false
 
+func start_attack():
+	can_attack = false
+	is_dealing_damage = true
+	await get_tree().create_timer(ATTACK_TIME).timeout
+	is_dealing_damage = false
+	await get_tree().create_timer(ATTACK_COOLDOWN).timeout
+	can_attack = true
+	
 func get_target_player() -> Node2D:
 	var alive: Array[Node2D] = []
 	for p in get_tree().get_nodes_in_group("players"):
@@ -193,7 +226,22 @@ func remove_enemy() -> void:
 
 
 func _on_deal_damage_area_entered(area: Area2D) -> void:
-	if area == Global.player_hitbox_area:
+	if  not multiplayer.is_server():
+		return
+	
+	if area.get_parent().is_in_group("players") and not is_dealing_damage:
 		is_dealing_damage = true
 		await get_tree().create_timer(3.0).timeout
 		is_dealing_damage = false
+
+
+func _on_sword_deal_damage_area_entered(area: Area2D) -> void:
+	if  not multiplayer.is_server():
+		return
+	
+	if area.get_parent().is_in_group("players") and not is_dealing_damage:
+		$sword_deal_damage/CollisionShape2D.disabled = false
+		is_dealing_damage = true
+		await get_tree().create_timer(3.0).timeout
+		is_dealing_damage = false
+		$sword_deal_damage/CollisionShape2D.disabled = true

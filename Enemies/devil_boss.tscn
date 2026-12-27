@@ -457,18 +457,21 @@ size = Vector2(55, 72)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_w11f4"]
 size = Vector2(61, 85)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7ibar"]
+size = Vector2(80, 90)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3sy6q"]
 size = Vector2(48, 71)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_7ibar"]
-size = Vector2(80, 90)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_38how"]
+size = Vector2(167, 90)
 
 [node name="Devil_boss" type="CharacterBody2D" unique_id=1966764690]
 script = ExtResource("1_3s44g")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=11764694]
 sprite_frames = SubResource("SpriteFrames_3sy6q")
-animation = &"Death"
+animation = &"Attack"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=368510971]
 position = Vector2(2.5, 41)
@@ -482,16 +485,26 @@ shape = SubResource("RectangleShape2D_w11f4")
 
 [node name="deal_damage" type="Area2D" parent="." unique_id=2139449269]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="deal_damage" unique_id=216872060]
-position = Vector2(-92, 43.5)
-shape = SubResource("RectangleShape2D_3sy6q")
-
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="deal_damage" unique_id=21160403]
 position = Vector2(4, 41)
 shape = SubResource("RectangleShape2D_7ibar")
+
+[node name="sword_deal_damage" type="Area2D" parent="." unique_id=1068711379]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="sword_deal_damage" unique_id=216872060]
+position = Vector2(-92, 43.5)
+shape = SubResource("RectangleShape2D_3sy6q")
+disabled = true
+
+[node name="sword_range" type="Area2D" parent="." unique_id=744012731]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="sword_range" unique_id=896930887]
+position = Vector2(-40.5, 40)
+shape = SubResource("RectangleShape2D_38how")
 
 [node name="dir_timer" type="Timer" parent="." unique_id=1087489099]
 
 [connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]
 [connection signal="area_entered" from="deal_damage" to="." method="_on_deal_damage_area_entered"]
+[connection signal="area_entered" from="sword_deal_damage" to="." method="_on_sword_deal_damage_area_entered"]
 [connection signal="timeout" from="dir_timer" to="." method="_on_dir_timer_timeout"]
