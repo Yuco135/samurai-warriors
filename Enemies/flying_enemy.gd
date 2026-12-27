@@ -119,7 +119,7 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 	if area == Global.player_damage_zone:
 		var damage = Global.player_damage_amount
 		if multiplayer.is_server():
-			take_damage(damage)
+			take_damage(damage, 1)
 		else:
 			request_damage.rpc_id(1, damage)
 
@@ -127,13 +127,14 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 @rpc("any_peer", "call_remote", "reliable")
 func request_damage(damage: int) -> void:
 	if multiplayer.is_server():
-		take_damage(damage)
+		take_damage(damage, multiplayer.get_remote_sender_id())
 
 
-func take_damage(damage) -> void:
+func take_damage(damage, attacker_id: int) -> void:
 	if dead:
 		return
 	health -= damage
+	give_combo(attacker_id)
 	print("flying enemy current health is ", health)
 	if health <= 0:
 		health = 0
@@ -143,8 +144,16 @@ func take_damage(damage) -> void:
 		taking_damage = true
 		await get_tree().create_timer(0.8).timeout
 		taking_damage = false
-
-
+		
+	
+	
+func give_combo(attacker_id: int) -> void:
+	if attacker_id == multiplayer.get_unique_id():
+		Global.add_combo()
+	else:
+		Global.add_combo.rpc_id(attacker_id)
+	
+	
 func _die() -> void:
 	print("You win")
 	set_collision_layer_value(1, false)

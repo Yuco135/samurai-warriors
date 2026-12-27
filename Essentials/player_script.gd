@@ -24,6 +24,7 @@ var dead = false
 
 var spawn_point = Vector2(600, 400)
 
+var combo_label_token := 0
 
 func _enter_tree() -> void:
 	add_to_group("players")
@@ -32,14 +33,34 @@ func _enter_tree() -> void:
 func _ready() -> void:
 	$Camera2D.enabled = is_multiplayer_authority()
 	$Health.visible = is_multiplayer_authority()
+	$Combo.visible = is_multiplayer_authority()
+	
 	
 	if is_multiplayer_authority():
 		global_position = spawn_point
 		$Camera2D.make_current()
 		Global.player_body = self 
 		Global.player_alive = true
+		Global.combo_changed.connect(_on_combo_changed)
+		Global.combo_lost.connect(_on_combo_lost)
+	 	
 		
-		
+func _on_combo_changed(value: int) -> void:
+	combo_label_token += 1
+	$Combo.text = "Combo: " + str(value)
+	$Combo.visible = true
+	
+func _on_combo_lost() -> void:
+	combo_label_token += 1
+	var my_token := combo_label_token
+	$Combo.position.x = 1.0
+	$Combo.position.y = -220.0
+	$Combo.text = "Lost Combo, WHY DID YOU LOSE IT"
+	$Combo.visible = true
+	await get_tree().create_timer(3.0).timeout
+	if my_token == combo_label_token:
+		$Combo.visible = false
+
 
 func _physics_process(delta: float) -> void:
 	if not is_multiplayer_authority():
