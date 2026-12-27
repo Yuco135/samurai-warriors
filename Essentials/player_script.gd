@@ -17,7 +17,7 @@ var attack_type: String
 var current_attack = false
 var weapon_equip: bool
 
-var health = 10000
+var health = 100
 var can_take_damage = true
 var taking_damage = false
 var dead = false
@@ -159,15 +159,13 @@ func _on_animated_sprite_2d_animation_finished() -> void:
 #Taking Damage and health
 func check_hitbox():
 	var hitbox_areas = $player_hitbox.get_overlapping_areas()
-	var damage:int
-	if hitbox_areas:
-		var hitbox = hitbox_areas.front()
-		if hitbox.get_parent() is flying_enemy:
-			damage = Global.flying_damage_amount
-			
-		elif hitbox.get_parent() is devil_boss:
-			damage = Global.demon_boss_damage_amount
-			
+	var damage: int = 0
+	for hitbox in hitbox_areas:
+		var parent = hitbox.get_parent()
+		if parent is flying_enemy:
+			damage = max(damage, Global.flying_damage_amount)
+		elif parent is devil_boss and hitbox.name == "sword_deal_damage":
+			damage = max(damage, Global.demon_boss_damage_amount)
 	if can_take_damage and damage != 0 and health > 0:
 		health -= damage
 		sync_health.rpc(health)
@@ -180,13 +178,11 @@ func check_hitbox():
 			Global.player_alive = false
 			velocity.x = 0
 			await get_tree().create_timer(0.3).timeout
+			$Camera2D.position.y = -45.0
 			$Camera2D.zoom.x = 4
 			$Camera2D.zoom.y = 4
 			await get_tree().create_timer(2.5).timeout
 			self.queue_free()
-			
-			
-					
 		taking_damage = true
 		animated_sprite.play("damage")
 		$"knockback timer".start()
