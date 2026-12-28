@@ -39,6 +39,11 @@ func _ready() -> void:
 	Global.demon_boss_damage_zone = $deal_damage
 	Global.demon_boss_damage_zone = $sword_deal_damage
 	$Health.visible = false
+	set_arena(false)
+	
+func set_arena(active: bool):
+	for layer in get_tree().get_nodes_in_group("boss_arena"):
+		layer.enabled = active 
 	
 func _process(delta: float) -> void:
 	var sprite: AnimatedSprite2D = $AnimatedSprite2D
@@ -140,6 +145,28 @@ func start_attack():
 	await get_tree().create_timer(ATTACK_COOLDOWN).timeout
 	can_attack = true
 	
+func _on_deal_damage_area_entered(area: Area2D) -> void:
+	if  not multiplayer.is_server():
+		return
+	
+	if area.get_parent().is_in_group("players") and not is_dealing_damage:
+		is_dealing_damage = true
+		await get_tree().create_timer(3.0).timeout
+		is_dealing_damage = false
+
+
+func _on_sword_deal_damage_area_entered(area: Area2D) -> void:
+	if  not multiplayer.is_server():
+		return
+	
+	if area.get_parent().is_in_group("players") and not is_dealing_damage:
+		$sword_deal_damage/CollisionShape2D.disabled = false
+		is_dealing_damage = true
+		await get_tree().create_timer(3.0).timeout
+		is_dealing_damage = false
+		$sword_deal_damage/CollisionShape2D.disabled = true
+	
+	
 func get_target_player() -> Node2D:
 	var alive: Array[Node2D] = []
 	for p in get_tree().get_nodes_in_group("players"):
@@ -212,7 +239,6 @@ func take_damage(damage, attacker_id: int) -> void:
 	health -= damage
 	give_combo(attacker_id)
 	print("devil boss enemy current health is ", health)
-	$Health.visible = true
 	$Health.text = "Boss Health: " + str(health)
 	if health <= 0:
 		health = 0
@@ -223,15 +249,13 @@ func take_damage(damage, attacker_id: int) -> void:
 		await get_tree().create_timer(0.8).timeout
 		taking_damage = false
 		
-	
-	
 func give_combo(attacker_id: int) -> void:
 	if attacker_id == multiplayer.get_unique_id():
 		Global.add_combo()
 	else:
 		Global.add_combo.rpc_id(attacker_id)
 	
-	
+
 func _die() -> void:
 	print("You win")
 	set_collision_layer_value(1, true)
@@ -242,32 +266,10 @@ func _die() -> void:
 
 @rpc("authority", "call_local", "reliable")
 func remove_enemy() -> void:
+	set_arena(false)
 	for a in get_tree().get_nodes_in_group("players"):
 		a.unlock_camera()
 	queue_free()
-
-
-func _on_deal_damage_area_entered(area: Area2D) -> void:
-	if  not multiplayer.is_server():
-		return
-	
-	if area.get_parent().is_in_group("players") and not is_dealing_damage:
-		is_dealing_damage = true
-		await get_tree().create_timer(3.0).timeout
-		is_dealing_damage = false
-
-
-func _on_sword_deal_damage_area_entered(area: Area2D) -> void:
-	if  not multiplayer.is_server():
-		return
-	
-	if area.get_parent().is_in_group("players") and not is_dealing_damage:
-		$sword_deal_damage/CollisionShape2D.disabled = false
-		is_dealing_damage = true
-		await get_tree().create_timer(3.0).timeout
-		is_dealing_damage = false
-		$sword_deal_damage/CollisionShape2D.disabled = true
-
 
 func _on_start_fight_area_entered(area: Area2D) -> void:
 	if not multiplayer.is_server() or start_fight:
@@ -280,6 +282,7 @@ func _on_start_fight_area_entered(area: Area2D) -> void:
 @rpc("authority", "call_local", "reliable")
 func begin_fight():
 	start_fight = true
+	set_arena(true)
 	var cam_pos := Vector2.INF
 	if has_node("BossCamera"):
 		cam_pos = $BossCamera.global_position
