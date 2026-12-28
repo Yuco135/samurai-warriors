@@ -55,7 +55,6 @@ func _ready() -> void:
 		$Camera2D.make_current()
 		Global.player_body = self 
 		Global.player_alive = true
-		Global.player_damage_zone = $player_hitbox
 		Global.combo_changed.connect(_on_combo_changed)
 		Global.combo_lost.connect(_on_combo_lost)
 	 	
@@ -298,7 +297,7 @@ func unlock_camera():
 		return
 	
 	cam.top_level = false
-	cam.position = Vector2(0, -69)
+	cam.position = Vector2(0, -69.0)
 
 
 func _on_knockback_timer_timeout() -> void:

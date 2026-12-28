@@ -238,9 +238,9 @@ func take_damage(damage, attacker_id: int) -> void:
 	if dead:
 		return
 	health -= damage
+	sync_boss_health.rpc(health)
 	give_combo(attacker_id)
 	print("devil boss enemy current health is ", health)
-	$Health.text = "Boss Health: " + str(health)
 	if health <= 0:
 		health = 0
 		dead = true
@@ -256,6 +256,11 @@ func give_combo(attacker_id: int) -> void:
 	else:
 		Global.add_combo.rpc_id(attacker_id)
 	
+@rpc("authority", "call_local", "reliable")
+func sync_boss_health(value: int):
+	health = value
+	$Health.text = "Boss Health: " + str(value)
+
 
 func _die() -> void:
 	print("You win")
@@ -278,19 +283,24 @@ func _on_start_fight_area_entered(area: Area2D) -> void:
 		
 	var a = area.get_parent()
 	if a and a.is_in_group("players"):
-		begin_fight.rpc()
+		begin_fight.rpc(a.name.to_int())
 		
 @rpc("authority", "call_local", "reliable")
-func begin_fight():
+func begin_fight(trigger_id: int = 0):
 	start_fight = true
 	set_arena(true)
 	arena_cam_pos = Vector2.INF
 	if has_node("BossCamera"):
 		arena_cam_pos = $BossCamera.global_position
 		
-	for p in $"../arena_zone".get_overlapping_areas():
+	for p in $"../arena_zone".get_overlapping_bodies():
 		if p.is_in_group("players"):
 				p.lock_camera(arena_cam_pos)
+	
+	for p in get_tree().get_nodes_in_group("players"):
+		if p.name.to_int() == trigger_id:
+			p.lock_camera(arena_cam_pos)
+	
 	$Health.text = "Boss Health: " + str(health)
 	$Health.visible = true
 
@@ -301,4 +311,4 @@ func _on_arena_zone_body_entered(body: Node2D) -> void:
 
 func _on_arena_zone_body_exited(body: Node2D) -> void:
 	if start_fight and body.is_in_group("players"):
-		body.unlock_camera
+		body.unlock_camera()
