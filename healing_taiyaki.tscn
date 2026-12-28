@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cj10hp04ukp7n"]
+
+[ext_resource type="Script" uid="uid://c048fvotydmf2" path="res://healing_taiyaki.gd" id="1_sw060"]
+[ext_resource type="Texture2D" uid="uid://drd7dbmybxoum" path="res://Art/taiyaki-removebg-preview.png" id="2_mtglm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3sy6q"]
+size = Vector2(425, 303.5)
+
+[node name="healing_taiyaki" type="Area2D" unique_id=1095849073]
+scale = Vector2(0.1, 0.1)
+script = ExtResource("1_sw060")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1938508265]
+position = Vector2(607, 294)
+texture = ExtResource("2_mtglm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1930325538]
+position = Vector2(597.5, 282.25)
+shape = SubResource("RectangleShape2D_3sy6q")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

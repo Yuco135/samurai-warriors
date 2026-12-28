@@ -218,8 +218,11 @@ func check_hitbox():
 			$Camera2D.position.y = -45.0
 			$Camera2D.zoom.x = 4
 			$Camera2D.zoom.y = 4
-			await get_tree().create_timer(2.5).timeout
+			await get_tree().create_timer(1.0).timeout
+			var spawner = get_tree().get_first_node_in_group("player_spawner")
+			spawner.respawn_player.rpc_id(1, name.to_int())
 			self.queue_free()
+			
 		taking_damage = true
 		animated_sprite.play("damage")
 		$"knockback timer".start()
@@ -228,6 +231,21 @@ func check_hitbox():
 		can_take_damage = true
 		taking_damage = false
 
+func heal(amount: int) -> void:
+	if dead:
+		return
+	health += amount
+	sync_health.rpc(health)
+	$Camera2D/Health.text = "Health: " + str(health)
+
+@rpc("authority", "call_remote", "reliable")
+func sync_health(value: int) -> void:
+	health = value
+	
+@rpc("authority", "call_local", "reliable")
+func sync_death() -> void:
+	dead = true
+	animated_sprite.play("death")
 
 #Attacking collisions
 func toggle_damage_collision(attack_type):
@@ -255,14 +273,7 @@ func set_damage(attack_type):
 		current_damage_to_deal = 16
 	Global.player_damage_amount = current_damage_to_deal
 
-@rpc("authority", "call_remote", "reliable")
-func sync_health(value: int) -> void:
-	health = value
-	
-@rpc("authority", "call_local", "reliable")
-func sync_death() -> void:
-	dead = true
-	animated_sprite.play("death")
+
 
 func lock_camera(pos: Vector2 = Vector2.INF):
 	if not is_multiplayer_authority():

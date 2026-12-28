@@ -414,10 +414,10 @@ zoom = Vector2(1.8, 1.8)
 [node name="Health" type="Label" parent="Camera2D" unique_id=474319475]
 light_mask = 4
 visibility_layer = 4
-offset_left = -285.0
-offset_top = -156.0
-offset_right = -197.0
-offset_bottom = -133.0
+offset_left = -313.0
+offset_top = -178.0
+offset_right = -225.0
+offset_bottom = -155.0
 text = "Health: 100"
 
 [node name="Combo" type="Label" parent="Camera2D" unique_id=677027048]
