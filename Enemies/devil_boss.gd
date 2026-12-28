@@ -13,7 +13,9 @@ var dead = false
 @onready var sword_damage_zone = $sword_deal_damage
 @onready var sword_damage_collision = $sword_deal_damage/CollisionShape2D
 @onready var sword_range = $sword_range
+@onready var start_fight_zone = $start_fight
 
+var start_fight = false
 
 const ATTACK_TIME := 3.0
 const ATTACK_COOLDOWN := 1.5
@@ -52,35 +54,36 @@ func _physics_process(delta: float) -> void:
 		velocity.y += GRAVITY * delta
 	else:
 		velocity.y = 0.0
-
-	var target := get_target_player()
-	if dead:
-		velocity.x = 0
-	elif taking_damage:
-		if target:
-			var away: float = -sign(target.global_position.x - global_position.x)
-			velocity.x = away * 10.0
-		else:
-			velocity = Vector2.ZERO
-	elif is_dealing_damage:
-		velocity.x = 0.0
-	elif target:
-		var dx: float = target.global_position.x - global_position.x
-		if abs(dx) > 5.0:
-			dir.x = sign(dx)
-			velocity.x = dir.x * SPEED
-		else: 
+		
+	if start_fight: 
+		var target := get_target_player()
+		if dead:
+			velocity.x = 0
+		elif taking_damage:
+			if target:
+				var away: float = -sign(target.global_position.x - global_position.x)
+				velocity.x = away * 10.0
+			else:
+				velocity = Vector2.ZERO
+		elif is_dealing_damage:
 			velocity.x = 0.0
-	else:
-		velocity.x = dir.x * SPEED
-
+		elif target:
+			var dx: float = target.global_position.x - global_position.x
+			if abs(dx) > 5.0:
+				dir.x = sign(dx)
+				velocity.x = dir.x * SPEED
+			else: 
+				velocity.x = 0.0
+		else:
+			velocity.x = dir.x * SPEED
+		
+		if is_on_wall() and target == null:
+			dir.x *= -1
 
 	move_and_slide()
 	
-	if is_on_wall() and target == null:
-		dir.x *= -1
 	
-	if can_attack and not taking_damage and not is_dealing_damage and not dead and _player_in_sword_range():
+	if can_attack and not taking_damage and not is_dealing_damage and not dead and start_fight and _player_in_sword_range():
 		start_attack()
 	
 	var anim := get_current_anim()
@@ -95,6 +98,8 @@ func get_current_anim() -> String:
 		return "Attack"
 	elif taking_damage:
 		return "Hurt"
+	elif not start_fight:
+		return "Idle"
 	return "Walk"
 	
 	
@@ -234,6 +239,8 @@ func _die() -> void:
 
 @rpc("authority", "call_local", "reliable")
 func remove_enemy() -> void:
+	for a in get_tree().get_nodes_in_group("players"):
+		a.unlock_camera()
 	queue_free()
 
 
@@ -257,3 +264,21 @@ func _on_sword_deal_damage_area_entered(area: Area2D) -> void:
 		await get_tree().create_timer(3.0).timeout
 		is_dealing_damage = false
 		$sword_deal_damage/CollisionShape2D.disabled = true
+
+
+func _on_start_fight_area_entered(area: Area2D) -> void:
+	if not multiplayer.is_server() or start_fight:
+		return
+		
+	var a = area.get_parent()
+	if a and a.is_in_group("players"):
+		begin_fight.rpc()
+		
+@rpc("authority", "call_local", "reliable")
+func begin_fight():
+	start_fight = true
+	var cam_pos := Vector2.INF
+	if has_node("BossCamera"):
+		cam_pos = $BossCamera.global_position
+	for a in get_tree().get_nodes_in_group("players"):
+		a.lock_camera(cam_pos)

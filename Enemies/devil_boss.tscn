@@ -466,6 +466,9 @@ size = Vector2(80, 86)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_38how"]
 size = Vector2(80, 86)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fgruk"]
+size = Vector2(669, 242)
+
 [node name="Devil_boss" type="CharacterBody2D" unique_id=1966764690]
 script = ExtResource("1_3s44g")
 
@@ -502,9 +505,19 @@ disabled = true
 position = Vector2(-76, 43)
 shape = SubResource("RectangleShape2D_38how")
 
+[node name="start_fight" type="Area2D" parent="." unique_id=482668652]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="start_fight" unique_id=1847464182]
+position = Vector2(59.5, -31)
+shape = SubResource("RectangleShape2D_fgruk")
+
+[node name="BossCamera" type="Marker2D" parent="." unique_id=1774796280]
+position = Vector2(53, -59)
+
 [node name="dir_timer" type="Timer" parent="." unique_id=1087489099]
 
 [connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]
 [connection signal="area_entered" from="deal_damage" to="." method="_on_deal_damage_area_entered"]
 [connection signal="area_entered" from="sword_deal_damage" to="." method="_on_sword_deal_damage_area_entered"]
+[connection signal="area_entered" from="start_fight" to="." method="_on_start_fight_area_entered"]
 [connection signal="timeout" from="dir_timer" to="." method="_on_dir_timer_timeout"]

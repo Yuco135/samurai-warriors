@@ -22,7 +22,7 @@ var can_take_damage = true
 var taking_damage = false
 var dead = false
 
-var spawn_point = Vector2(600, 400)
+var spawn_point = Vector2(600.0, 303.0)
 
 var combo_label_token := 0
 
@@ -32,8 +32,8 @@ func _enter_tree() -> void:
 
 func _ready() -> void:
 	$Camera2D.enabled = is_multiplayer_authority()
-	$Health.visible = is_multiplayer_authority()
-	$Combo.visible = is_multiplayer_authority()
+	$Camera2D/Health.visible = is_multiplayer_authority()
+	$Camera2D/Combo.visible = is_multiplayer_authority()
 	
 	
 	if is_multiplayer_authority():
@@ -48,19 +48,19 @@ func _ready() -> void:
 		
 func _on_combo_changed(value: int) -> void:
 	combo_label_token += 1
-	$Combo.text = "Combo: " + str(value)
-	$Combo.visible = true
+	$Camera2D/Combo.text = "Combo: " + str(value)
+	$Camera2D/Combo.visible = true
 	
 func _on_combo_lost() -> void:
 	combo_label_token += 1
 	var my_token := combo_label_token
-	$Combo.position.x = 1.0
-	$Combo.position.y = -220.0
-	$Combo.text = "Lost Combo, WHY DID YOU LOSE IT"
-	$Combo.visible = true
+	$Camera2D/Combo.position.x = 1.0
+	$Camera2D/Combo.position.y = -220.0
+	$Camera2D/Combo.text = "Lost Combo, WHY DID YOU LOSE IT"
+	$Camera2D/Combo.visible = true
 	await get_tree().create_timer(3.0).timeout
 	if my_token == combo_label_token:
-		$Combo.visible = false
+		$Camera2D/Combo.visible = false
 
 
 func _physics_process(delta: float) -> void:
@@ -71,7 +71,6 @@ func _physics_process(delta: float) -> void:
 	Global.player_damage_zone = deal_damage_zone
 	Global.player_hitbox_area = $player_hitbox
 
-	# Add the gravity.
 	
 	if not is_on_floor():
 		velocity += get_gravity() * delta
@@ -88,11 +87,6 @@ func _physics_process(delta: float) -> void:
 			$dash_timer.start()
 			$dash_again.start()
 			
-	
-			
-			
-		# Get the input direction and handle the movement/deceleration.
-		# As good practice, you should replace UI actions with custom gameplay actions.
 		var direction := Input.get_axis("Left", "Right")
 		if direction:
 			if dashing:
@@ -169,10 +163,10 @@ func check_hitbox():
 	if can_take_damage and damage != 0 and health > 0:
 		health -= damage
 		sync_health.rpc(health)
-		$Health.text = "Health: " + str(health)
+		$Camera2D/Health.text = "Health: " + str(health)
 		print("health: ", health)
 		if health <= 0:
-			$Health.visible = false
+			$Camera2D/Health.visible = false
 			sync_death.rpc()
 			health = 0
 			Global.player_alive = false
@@ -226,6 +220,28 @@ func sync_health(value: int) -> void:
 func sync_death() -> void:
 	dead = true
 	animated_sprite.play("death")
+
+func lock_camera(pos: Vector2 = Vector2.INF):
+	if not is_multiplayer_authority():
+		return
+		
+	var cam: Camera2D = $Camera2D
+	if pos == Vector2.INF:
+		pos = cam.get_screen_center_position()
+	cam.top_level = true
+	cam.global_position = pos
+	cam.zoom.x = 1.6
+	cam.zoom.y = 1.6
+
+
+func unlock_camera():
+	if not is_multiplayer_authority():
+		return
+	var cam: Camera2D = $Camera2D
+	cam.top_level = false
+	cam.position.x = 0
+	cam.position.y = -124.0
+
 
 func _on_knockback_timer_timeout() -> void:
 	var direction := Input.get_axis("Left", "Right")

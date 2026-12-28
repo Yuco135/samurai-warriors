@@ -411,6 +411,25 @@ shape = SubResource("RectangleShape2D_w11f4")
 position = Vector2(0, -124)
 zoom = Vector2(2, 2)
 
+[node name="Health" type="Label" parent="Camera2D" unique_id=474319475]
+light_mask = 4
+visibility_layer = 4
+offset_left = -285.0
+offset_top = -156.0
+offset_right = -197.0
+offset_bottom = -133.0
+text = "Health: 100"
+
+[node name="Combo" type="Label" parent="Camera2D" unique_id=677027048]
+anchors_preset = -1
+offset_left = 185.0
+offset_top = -143.0
+offset_right = 258.1731
+offset_bottom = -115.0
+grow_horizontal = 2
+rotation = -0.08726646
+theme_override_font_sizes/font_size = 20
+
 [node name="DealDamageZone" type="Area2D" parent="." unique_id=1699438548]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DealDamageZone" unique_id=1876433242]
@@ -424,25 +443,6 @@ disabled = true
 [node name="CollisionShape2D" type="CollisionShape2D" parent="player_hitbox" unique_id=269912482]
 position = Vector2(1, -3)
 shape = SubResource("CapsuleShape2D_w11f4")
-
-[node name="Health" type="Label" parent="." unique_id=474319475]
-light_mask = 4
-visibility_layer = 4
-offset_left = -278.0
-offset_top = -282.0
-offset_right = -190.0
-offset_bottom = -259.0
-text = "Health: 100"
-
-[node name="Combo" type="Label" parent="." unique_id=677027048]
-anchors_preset = -1
-offset_left = 185.0
-offset_top = -267.0
-offset_right = 258.1731
-offset_bottom = -244.0
-grow_horizontal = 2
-rotation = -0.08726646
-theme_override_font_sizes/font_size = 20
 
 [node name="dash_timer" type="Timer" parent="." unique_id=1909805629]
 wait_time = 0.2
