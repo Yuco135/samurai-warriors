@@ -408,8 +408,8 @@ position = Vector2(1.5, -3)
 shape = SubResource("RectangleShape2D_w11f4")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=106068613]
-position = Vector2(0, -124)
-zoom = Vector2(2, 2)
+position = Vector2(0, -69)
+zoom = Vector2(1.8, 1.8)
 
 [node name="Health" type="Label" parent="Camera2D" unique_id=474319475]
 light_mask = 4

@@ -467,7 +467,7 @@ size = Vector2(80, 86)
 size = Vector2(80, 86)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fgruk"]
-size = Vector2(669, 242)
+size = Vector2(611, 242)
 
 [node name="Devil_boss" type="CharacterBody2D" unique_id=1966764690]
 script = ExtResource("1_3s44g")
@@ -508,7 +508,7 @@ shape = SubResource("RectangleShape2D_38how")
 [node name="start_fight" type="Area2D" parent="." unique_id=482668652]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="start_fight" unique_id=1847464182]
-position = Vector2(59.5, -31)
+position = Vector2(88.5, -31)
 shape = SubResource("RectangleShape2D_fgruk")
 
 [node name="BossCamera" type="Marker2D" parent="." unique_id=1774796280]

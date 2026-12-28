@@ -8,6 +8,20 @@ class_name Player
 const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
 
+const GRAVITY: float = 14.5
+
+
+const WALL_JUMP_PUSHBACK = 200
+const WALL_SLIDE_GRAVITY = 100
+const WALL_JUMP_LOCK_TIME := 0.2
+const WALL_COYOTE_TIME := 0.12
+
+var wall_jump_lock := 0.0
+var wall_coyote := 0.0
+var last_wall_jump := Vector2.ZERO
+var is_wall_sliding = false
+
+
 const DASH_SPEED = 1300.0
 var dashing = false
 var can_dash = true
@@ -67,6 +81,7 @@ func _physics_process(delta: float) -> void:
 	if not is_multiplayer_authority():
 		return
 	
+	
 	weapon_equip = Global.player_weapon_equip
 	Global.player_damage_zone = deal_damage_zone
 	Global.player_hitbox_area = $player_hitbox
@@ -76,26 +91,40 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 	
 	if not dead:
-		# Handle jump.
-		if Input.is_action_just_pressed("Jump") and is_on_floor():
-			velocity.y = JUMP_VELOCITY
+		if is_on_wall() and not is_on_floor():
+			last_wall_jump = get_wall_normal()
+			wall_coyote = WALL_COYOTE_TIME
+		else: 
+			wall_coyote = max(wall_coyote - delta, 0.0)
 		
-		#Abilities
+		if Input.is_action_just_pressed("Jump"):
+			if is_on_floor():
+				velocity.y = JUMP_VELOCITY
+			elif wall_coyote > 0.0:
+				velocity.y = JUMP_VELOCITY
+				velocity.x = last_wall_jump.x * WALL_JUMP_PUSHBACK
+				wall_jump_lock = WALL_JUMP_LOCK_TIME
+				wall_coyote = 0.0
+				
+		
 		if Input.is_action_just_pressed("Dash") and can_dash:
 			dashing = true
 			can_dash = false
 			$dash_timer.start()
 			$dash_again.start()
-			
+		
+		wall_jump_lock = max(wall_jump_lock - delta, 0.0)
+		
 		var direction := Input.get_axis("Left", "Right")
-		if direction:
-			if dashing:
-				velocity.x = direction * DASH_SPEED
-			else: 
-				velocity.x = direction * SPEED
-			
-		else:
-			velocity.x = move_toward(velocity.x, 0, SPEED)
+		if wall_jump_lock <= 0.0:
+			if direction:
+				if dashing:
+					velocity.x = direction * DASH_SPEED
+				else: 
+					velocity.x = direction * SPEED
+				
+			else:
+				velocity.x = move_toward(velocity.x, 0, SPEED)
 	
 		if weapon_equip and not current_attack:
 			if Input.is_action_just_pressed("Attack Left") or Input.is_action_just_pressed("Attack Right"):
@@ -127,6 +156,7 @@ func _physics_process(delta: float) -> void:
 				animated_sprite.play("fall")
 		check_hitbox()
 	move_and_slide()
+	wall_slide(delta)
 	
 	sync_pos.rpc(global_position, animated_sprite.animation, animated_sprite.flip_h)
 	
@@ -137,8 +167,21 @@ func sync_pos(pos: Vector2, anim: String, flip: bool):
 	if animated_sprite.animation != anim or not animated_sprite.is_playing():
 		animated_sprite.play(anim)
 
+func wall_slide(delta):
+	var pressing_into_wall := false
+	if is_on_wall() and not is_on_floor() and velocity.y > 0.0:
+		var dir := Input.get_axis("Left", "Right")
+		pressing_into_wall = dir != 0.0 and sign(dir) == -sign(get_wall_normal().x)
 	
-	
+	is_wall_sliding = pressing_into_wall
+	if is_wall_sliding:
+		velocity.y = min(velocity.y, WALL_SLIDE_GRAVITY)
+		
+	if is_wall_sliding:
+		velocity.y += (WALL_SLIDE_GRAVITY * delta)
+		velocity.y = min(velocity.y, WALL_SLIDE_GRAVITY)
+		
+		
 #Attack Animations
 func handle_attack_anim(attack_type):
 	if weapon_equip:
@@ -230,8 +273,8 @@ func lock_camera(pos: Vector2 = Vector2.INF):
 		pos = cam.get_screen_center_position()
 	cam.top_level = true
 	cam.global_position = pos
-	cam.zoom.x = 1.6
-	cam.zoom.y = 1.6
+	cam.zoom.x = 1.8
+	cam.zoom.y = 1.8
 
 
 func unlock_camera():
@@ -240,7 +283,7 @@ func unlock_camera():
 	var cam: Camera2D = $Camera2D
 	cam.top_level = false
 	cam.position.x = 0
-	cam.position.y = -124.0
+	cam.position.y = -69.0
 
 
 func _on_knockback_timer_timeout() -> void:
