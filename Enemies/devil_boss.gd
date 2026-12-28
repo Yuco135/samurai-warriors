@@ -16,6 +16,7 @@ var dead = false
 @onready var start_fight_zone = $start_fight
 
 var start_fight = false
+var arena_cam_pos := Vector2.INF
 
 const ATTACK_TIME := 3.0
 const ATTACK_COOLDOWN := 1.5
@@ -283,10 +284,21 @@ func _on_start_fight_area_entered(area: Area2D) -> void:
 func begin_fight():
 	start_fight = true
 	set_arena(true)
-	var cam_pos := Vector2.INF
+	arena_cam_pos = Vector2.INF
 	if has_node("BossCamera"):
-		cam_pos = $BossCamera.global_position
-	for a in get_tree().get_nodes_in_group("players"):
-		a.lock_camera(cam_pos)
+		arena_cam_pos = $BossCamera.global_position
+		
+	for p in $"../arena_zone".get_overlapping_areas():
+		if p.is_in_group("players"):
+				p.lock_camera(arena_cam_pos)
 	$Health.text = "Boss Health: " + str(health)
 	$Health.visible = true
+
+
+func _on_arena_zone_body_entered(body: Node2D) -> void:
+	if start_fight and not dead and body.is_in_group("players"):
+		body.lock_camera(arena_cam_pos)
+
+func _on_arena_zone_body_exited(body: Node2D) -> void:
+	if start_fight and body.is_in_group("players"):
+		body.unlock_camera

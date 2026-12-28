@@ -280,21 +280,25 @@ func lock_camera(pos: Vector2 = Vector2.INF):
 		return
 		
 	var cam: Camera2D = $Camera2D
+	if cam.top_level:
+		return
+	
 	if pos == Vector2.INF:
 		pos = cam.get_screen_center_position()
 	cam.top_level = true
 	cam.global_position = pos
-	cam.zoom.x = 1.8
-	cam.zoom.y = 1.8
+	cam.zoom = Vector2(1.8, 1.8)
 
 
 func unlock_camera():
 	if not is_multiplayer_authority():
 		return
 	var cam: Camera2D = $Camera2D
+	if not cam.top_level:
+		return
+	
 	cam.top_level = false
-	cam.position.x = 0
-	cam.position.y = -69.0
+	cam.position = Vector2(0, -69)
 
 
 func _on_knockback_timer_timeout() -> void:
