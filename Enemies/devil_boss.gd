@@ -38,6 +38,7 @@ func _ready() -> void:
 	Global.demon_boss_damage_amount = dealing_damage
 	Global.demon_boss_damage_zone = $deal_damage
 	Global.demon_boss_damage_zone = $sword_deal_damage
+	$Health.visible = false
 	
 func _process(delta: float) -> void:
 	var sprite: AnimatedSprite2D = $AnimatedSprite2D
@@ -211,6 +212,8 @@ func take_damage(damage, attacker_id: int) -> void:
 	health -= damage
 	give_combo(attacker_id)
 	print("devil boss enemy current health is ", health)
+	$Health.visible = true
+	$Health.text = "Boss Health: " + str(health)
 	if health <= 0:
 		health = 0
 		dead = true
@@ -282,3 +285,5 @@ func begin_fight():
 		cam_pos = $BossCamera.global_position
 	for a in get_tree().get_nodes_in_group("players"):
 		a.lock_camera(cam_pos)
+	$Health.text = "Boss Health: " + str(health)
+	$Health.visible = true

@@ -516,6 +516,18 @@ position = Vector2(53, -59)
 
 [node name="dir_timer" type="Timer" parent="." unique_id=1087489099]
 
+[node name="Health" type="Label" parent="." unique_id=1474166748]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -48.0
+offset_top = -209.0
+offset_right = 53.0
+offset_bottom = -186.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.80358714, 0, 0, 1)
+theme_override_font_sizes/font_size = 25
+
 [connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]
 [connection signal="area_entered" from="deal_damage" to="." method="_on_deal_damage_area_entered"]
 [connection signal="area_entered" from="sword_deal_damage" to="." method="_on_sword_deal_damage_area_entered"]

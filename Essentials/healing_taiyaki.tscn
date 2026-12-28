@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cj10hp04ukp7n"]
 
-[ext_resource type="Script" uid="uid://c048fvotydmf2" path="res://healing_taiyaki.gd" id="1_sw060"]
+[ext_resource type="Script" uid="uid://c048fvotydmf2" path="res://Essentials/healing_taiyaki.gd" id="1_sw060"]
 [ext_resource type="Texture2D" uid="uid://drd7dbmybxoum" path="res://Art/taiyaki-removebg-preview.png" id="2_mtglm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3sy6q"]
