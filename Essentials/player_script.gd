@@ -36,7 +36,7 @@ var can_take_damage = true
 var taking_damage = false
 var dead = false
 
-var spawn_point = Vector2(-189.0, 3830.0)
+var spawn_point = Vector2(-1087.0, 3853.0)
 
 var combo_label_token := 0
 
