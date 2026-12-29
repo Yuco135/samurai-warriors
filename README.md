@@ -14,7 +14,7 @@ WASD to move or Arrow keys. Shift to dash. To wall climb you must touch a wall t
 This is a LAN multiplayer so it only works locally  To do multiplayer one person has to press server than the other person presses client. To play singleplayer you still have to press server. Can be single player or multiplayer. 
 
 # Download
-To download go to release and press index which will let you donwload the game then go to the download section of your folder and double click it 
+To download go to release and press the latest release and download it.
 
 # Ai
 Used some ai to fix bugs and things i couldnt figure out. I wanna say its less than 10 percent of the project but im not sure
