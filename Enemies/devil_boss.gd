@@ -6,7 +6,7 @@ const GRAVITY = 900.0
 var SPEED = 30.0
 var dir: Vector2 = Vector2.RIGHT
 
-var health = 100
+var health = 200
 var dead = false
 
 @onready var deal_damage_zone = $deal_damage 
