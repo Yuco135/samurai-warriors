@@ -10,7 +10,7 @@ You play as a samarui and you must team up with other samurai across japan to de
 # How to play
 WASD to move or Arrow keys. Shift to dash. To wall climb you must touch a wall then press jump. Left click to do a single atttack and right click to do a double attack. You have to explore the level and defeat the boss at the end to complete the level and free a part of japan from the demons. 
 
-#Multiplayer
+# Multiplayer
 This is a LAN multiplayer so it only works locally  To do multiplayer one person has to press server than the other person presses client. To play singleplayer you still have to press server. Can be single player or multiplayer. 
 
 # Download
