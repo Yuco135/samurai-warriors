@@ -1,4 +1,6 @@
 # Samurai Warriors
+<img width="1920" height="1080" alt="Samurai Warriors" src="https://github.com/user-attachments/assets/1f8d1891-79e4-4d3e-8504-7a4f32bbdfeb" />
+
 You and other samarui must fight to defeat demons in Japan
 
 # Description
