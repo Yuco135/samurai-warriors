@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://dq77dtye3dx5p"]
+
+[ext_resource type="Script" uid="uid://3focxvy4lrus" path="res://spikes.gd" id="1_nrdsm"]
+[ext_resource type="Texture2D" uid="uid://btds2tvyrrcti" path="res://Art/16-bit-spike-Sheet.png" id="2_8fhau"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ds4fp"]
+texture = ExtResource("2_8fhau")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(0.0990963, -5.8466463, 3.7656374, 1.5855322, 8, 8, -8, 8)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, -0.19819164, -4.1620197, 5.2520723, -0.099095345, -8, 8)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, 0.0990963, 4.0629244, -8, -8)
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(0.49547863, -4.3602104, 7.1348906, -8, 8, 8, -5.0538807, 0.297287)
+
+[sub_resource type="TileSet" id="TileSet_w11f4"]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_ds4fp")
+
+[node name="spikes" type="Area2D" unique_id=38972003]
+script = ExtResource("1_nrdsm")
+
+[node name="TileMap" type="TileMap" parent="." unique_id=241616397]
+tile_set = SubResource("TileSet_w11f4")
+format = 2

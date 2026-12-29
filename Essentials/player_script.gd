@@ -7,7 +7,6 @@ class_name Player
 
 const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
-
 const GRAVITY: float = 14.5
 
 
@@ -15,7 +14,6 @@ const WALL_JUMP_PUSHBACK = 200
 const WALL_SLIDE_GRAVITY = 100
 const WALL_JUMP_LOCK_TIME := 0.2
 const WALL_COYOTE_TIME := 0.12
-
 var wall_jump_lock := 0.0
 var wall_coyote := 0.0
 var last_wall_jump := Vector2.ZERO
@@ -202,33 +200,47 @@ func check_hitbox():
 			damage = max(damage, Global.flying_damage_amount)
 		elif parent is devil_boss and hitbox.name == "sword_deal_damage":
 			damage = max(damage, Global.demon_boss_damage_amount)
-	if can_take_damage and damage != 0 and health > 0:
-		health -= damage
-		sync_health.rpc(health)
-		$Camera2D/Health.text = "Health: " + str(health)
-		print("health: ", health)
-		if health <= 0:
-			$Camera2D/Health.visible = false
-			sync_death.rpc()
-			health = 0
-			Global.player_alive = false
-			velocity.x = 0
-			await get_tree().create_timer(0.3).timeout
-			$Camera2D.position.y = -45.0
-			$Camera2D.zoom.x = 4
-			$Camera2D.zoom.y = 4
-			await get_tree().create_timer(1.0).timeout
-			var spawner = get_tree().get_first_node_in_group("player_spawner")
-			spawner.respawn_player.rpc_id(1, name.to_int())
-			self.queue_free()
-			
-		taking_damage = true
-		animated_sprite.play("damage")
-		$"knockback timer".start()
-		can_take_damage = false
+	if damage != 0:
+		take_damage(damage)
+
+func take_spike_damage(damage: int):
+	if is_multiplayer_authority():
+		take_damage(damage)
+
+func take_damage(damage: int):
+	if dead or not can_take_damage or health <= 0:
+		return
+	
+	health = max(health - damage, 0)
+	sync_health.rpc(health)
+	$Camera2D/Health.text = "Health: " + str(health)
+	print("health: ", health)
+	
+	
+	if health <= 0:
+		$Camera2D/Health.visible = false
+		sync_death.rpc()
+		health = 0
+		Global.player_alive = false
+		velocity.x = 0
+		await get_tree().create_timer(0.3).timeout
+		$Camera2D.position.y = -45.0
+		$Camera2D.zoom = Vector2(4, 4)
 		await get_tree().create_timer(1.0).timeout
-		can_take_damage = true
-		taking_damage = false
+		var spawner = get_tree().get_first_node_in_group("player_spawner")
+		spawner.respawn_player.rpc_id(1, name.to_int())
+		queue_free()
+		return
+			
+	taking_damage = true
+	animated_sprite.play("damage")
+	$"knockback timer".start()
+	can_take_damage = false
+	await get_tree().create_timer(1.0).timeout
+	can_take_damage = true
+	taking_damage = false
+
+
 
 func heal(amount: int) -> void:
 	if dead:

@@ -20,6 +20,9 @@ var flying_damage_amount: int
 var demon_boss_damage_zone: Area2D = null
 var demon_boss_damage_amount: int
 
+var spike_damagge_zone: Area2D = null
+var spike_damage_amount: int
+
 @rpc("authority", "call_remote", "reliable")
 func add_combo() -> void:
 	player_combo_num += 1

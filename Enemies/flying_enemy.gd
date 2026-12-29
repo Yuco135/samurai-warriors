@@ -134,7 +134,9 @@ func take_damage(damage, attacker_id: int) -> void:
 	if dead:
 		return
 	health -= damage
-	give_combo(attacker_id)
+	if attacker_id != 0:
+		give_combo(attacker_id)
+		
 	print("flying enemy current health is ", health)
 	if health <= 0:
 		health = 0
@@ -145,6 +147,9 @@ func take_damage(damage, attacker_id: int) -> void:
 		await get_tree().create_timer(0.8).timeout
 		taking_damage = false
 		
+func take_spike_damage(damage: int):
+	if multiplayer.is_server() and not taking_damage:
+		take_damage(damage, 0)
 	
 	
 func give_combo(attacker_id: int) -> void:
