@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Samurai Warriors"
-run/main_scene="uid://bcqptha6dboak"
+run/main_scene="uid://bxu1gaxeb6hy1"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://Art/icon.svg"
 

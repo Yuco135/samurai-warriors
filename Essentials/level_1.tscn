@@ -1042,5 +1042,45 @@ position = Vector2(1095.9999, 370.00003)
 position = Vector2(611, 298)
 shape = SubResource("RectangleShape2D_3sy6q")
 
+[node name="tutorial_labels" type="Control" parent="." unique_id=1618146387]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="WASD" type="Label" parent="tutorial_labels" unique_id=181705834]
+layout_mode = 0
+offset_left = -1066.0
+offset_top = 3718.0
+offset_right = -916.0
+offset_bottom = 3767.0
+text = "WASD to move
+Space or W to Jump"
+horizontal_alignment = 1
+
+[node name="wall_climb" type="Label" parent="tutorial_labels" unique_id=1383553743]
+layout_mode = 0
+offset_left = 294.0
+offset_top = 3501.0
+offset_right = 656.0
+offset_bottom = 3524.0
+text = "Jump on the wall then jump again to wall climb"
+
+[node name="dash" type="Label" parent="tutorial_labels" unique_id=1320105647]
+layout_mode = 0
+offset_left = 1880.0
+offset_top = 3245.0
+offset_right = 2023.0
+offset_bottom = 3268.0
+text = "Press Shift to dash"
+
+[node name="healing_taiyaki_tut" type="Label" parent="tutorial_labels" unique_id=491801591]
+layout_mode = 0
+offset_left = 149.0
+offset_top = 1160.0
+offset_right = 317.0
+offset_bottom = 1183.0
+text = "Eat the taiyaki to heal"
+
 [connection signal="body_entered" from="arena_zone" to="Devil_boss" method="_on_arena_zone_body_entered"]
 [connection signal="body_exited" from="arena_zone" to="Devil_boss" method="_on_arena_zone_body_exited"]

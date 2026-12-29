@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://bxu1gaxeb6hy1"]
+
+[ext_resource type="Script" uid="uid://dpncvk68unmjl" path="res://Essentials/title_screen.gd" id="1_bgwj6"]
+[ext_resource type="Texture2D" uid="uid://bm2sdihqlrp57" path="res://Art/Samurai Warriors.png" id="2_nobdi"]
+
+[node name="title_screen" type="Control" unique_id=2092948178]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_bgwj6")
+
+[node name="SamuraiWarriorsCover" type="Sprite2D" parent="." unique_id=1158865917]
+position = Vector2(576, 324)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("2_nobdi")
+
+[node name="Button" type="Button" parent="." unique_id=1879789370]
+layout_mode = 0
+offset_left = 571.0
+offset_top = 373.0
+offset_right = 612.0
+offset_bottom = 404.0
+text = "Play"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
