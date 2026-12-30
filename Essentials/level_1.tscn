@@ -1126,5 +1126,13 @@ offset_right = 317.0
 offset_bottom = 1183.0
 text = "Eat the taiyaki to heal"
 
+[node name="rising_lava" type="Area2D" parent="." unique_id=1375354362]
+
+[node name="Sprite2D" type="Sprite2D" parent="rising_lava" unique_id=498059992]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="rising_lava" unique_id=890655065]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="rising_lava" unique_id=869319532]
+
 [connection signal="body_entered" from="arena_zone" to="Devil_boss" method="_on_arena_zone_body_entered"]
 [connection signal="body_exited" from="arena_zone" to="Devil_boss" method="_on_arena_zone_body_exited"]
