@@ -206,6 +206,10 @@ func check_hitbox():
 func take_spike_damage(damage: int):
 	if is_multiplayer_authority():
 		take_damage(damage)
+		
+func take_lava_damage(damage: int):
+	if is_multiplayer_authority():
+		take_damage(damage)
 
 func take_damage(damage: int):
 	if dead or not can_take_damage or health <= 0:

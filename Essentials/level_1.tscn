@@ -19,6 +19,8 @@
 [ext_resource type="PackedScene" uid="uid://cj10hp04ukp7n" path="res://Essentials/healing_taiyaki.tscn" id="16_xh6e8"]
 [ext_resource type="Script" uid="uid://idle4q40p4na" path="res://Essentials/spikes.gd" id="18_qej2l"]
 [ext_resource type="Texture2D" uid="uid://btds2tvyrrcti" path="res://Art/16-bit-spike-Sheet.png" id="19_nu5v6"]
+[ext_resource type="Texture2D" uid="uid://cgt0qlmmwm5hy" path="res://Art/burninglava1.png" id="20_ocur5"]
+[ext_resource type="Script" uid="uid://6oiuyxlqxsrf" path="res://Essentials/rising_lava.gd" id="20_y43wp"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ocur5"]
 texture = ExtResource("4_xh6e8")
@@ -967,6 +969,30 @@ sources/0 = SubResource("TileSetAtlasSource_xh6e8")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3sy6q"]
 size = Vector2(636, 306)
 
+[sub_resource type="Animation" id="Animation_wqt4d"]
+resource_name = "lava_Rising"
+length = 60.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 0,
+"values": []
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_f3wx2"]
+_data = {
+&"lava_Rising": SubResource("Animation_wqt4d")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y43wp"]
+size = Vector2(5155, 292.625)
+
 [node name="Level 1" type="Node2D" unique_id=78540268]
 script = ExtResource("1_3xojo")
 
@@ -1127,12 +1153,20 @@ offset_bottom = 1183.0
 text = "Eat the taiyaki to heal"
 
 [node name="rising_lava" type="Area2D" parent="." unique_id=1375354362]
+position = Vector2(1096, -1595)
+script = ExtResource("20_y43wp")
 
 [node name="Sprite2D" type="Sprite2D" parent="rising_lava" unique_id=498059992]
+position = Vector2(779.0001, 5155.5)
+scale = Vector2(45.785717, 16.578125)
+texture = ExtResource("20_ocur5")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="rising_lava" unique_id=890655065]
+libraries/ = SubResource("AnimationLibrary_f3wx2")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="rising_lava" unique_id=869319532]
+position = Vector2(758.5, 5555.3125)
+shape = SubResource("RectangleShape2D_y43wp")
 
 [connection signal="body_entered" from="arena_zone" to="Devil_boss" method="_on_arena_zone_body_entered"]
 [connection signal="body_exited" from="arena_zone" to="Devil_boss" method="_on_arena_zone_body_exited"]
