@@ -449,14 +449,9 @@ wait_time = 0.2
 
 [node name="dash_again" type="Timer" parent="." unique_id=180253025]
 
-[node name="knockback timer" type="Timer" parent="." unique_id=2081945576]
-wait_time = 0.5
-one_shot = true
-
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=65682237]
 replication_config = SubResource("SceneReplicationConfig_b26j0")
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="timeout" from="dash_timer" to="." method="_on_dash_timer_timeout"]
 [connection signal="timeout" from="dash_again" to="." method="_on_dash_again_timeout"]
-[connection signal="timeout" from="knockback timer" to="." method="_on_knockback_timer_timeout"]

@@ -234,7 +234,6 @@ func take_damage(damage: int):
 			
 	taking_damage = true
 	animated_sprite.play("damage")
-	$"knockback timer".start()
 	can_take_damage = false
 	await get_tree().create_timer(1.0).timeout
 	can_take_damage = true
@@ -312,12 +311,6 @@ func unlock_camera():
 	cam.position = Vector2(0, -69.0)
 
 
-func _on_knockback_timer_timeout() -> void:
-	var direction := Input.get_axis("Left", "Right")
-	if direction == 1:
-		position.x += 50
-	if direction == -1:
-		position.x  -= 50
 
 
 func _on_dash_timer_timeout() -> void:
