@@ -969,6 +969,21 @@ sources/0 = SubResource("TileSetAtlasSource_xh6e8")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3sy6q"]
 size = Vector2(636, 306)
 
+[sub_resource type="Animation" id="Animation_y43wp"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(642, 5000)]
+}
+
 [sub_resource type="Animation" id="Animation_wqt4d"]
 resource_name = "lava_Rising"
 length = 60.0
@@ -979,19 +994,20 @@ tracks/0/path = NodePath(".:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(),
-"transitions": PackedFloat32Array(),
+"times": PackedFloat32Array(0, 60),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": []
+"values": [Vector2(642, 5000), Vector2(642, 700)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_f3wx2"]
 _data = {
+&"RESET": SubResource("Animation_y43wp"),
 &"lava_Rising": SubResource("Animation_wqt4d")
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y43wp"]
-size = Vector2(5155, 292.625)
+size = Vector2(5133, 303.3125)
 
 [node name="Level 1" type="Node2D" unique_id=78540268]
 script = ExtResource("1_3xojo")
@@ -999,6 +1015,7 @@ script = ExtResource("1_3xojo")
 [node name="players" type="Node" parent="." unique_id=763543481]
 
 [node name="Devil_boss" parent="." unique_id=1966764690 instance=ExtResource("6_xldjb")]
+visible = false
 position = Vector2(565, 370)
 
 [node name="flying_enemy" parent="." unique_id=491853228 instance=ExtResource("3_xvlyr")]
@@ -1153,11 +1170,11 @@ offset_bottom = 1183.0
 text = "Eat the taiyaki to heal"
 
 [node name="rising_lava" type="Area2D" parent="." unique_id=1375354362]
-position = Vector2(1096, -1595)
+position = Vector2(642, 5000)
 script = ExtResource("20_y43wp")
 
 [node name="Sprite2D" type="Sprite2D" parent="rising_lava" unique_id=498059992]
-position = Vector2(779.0001, 5155.5)
+position = Vector2(9, -370)
 scale = Vector2(45.785717, 16.578125)
 texture = ExtResource("20_ocur5")
 
@@ -1165,8 +1182,13 @@ texture = ExtResource("20_ocur5")
 libraries/ = SubResource("AnimationLibrary_f3wx2")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="rising_lava" unique_id=869319532]
-position = Vector2(758.5, 5555.3125)
+position = Vector2(9.5, 5.34375)
 shape = SubResource("RectangleShape2D_y43wp")
+
+[node name="Timer" type="Timer" parent="rising_lava" unique_id=1262835122]
+wait_time = 30.0
+autostart = true
 
 [connection signal="body_entered" from="arena_zone" to="Devil_boss" method="_on_arena_zone_body_entered"]
 [connection signal="body_exited" from="arena_zone" to="Devil_boss" method="_on_arena_zone_body_exited"]
+[connection signal="timeout" from="rising_lava/Timer" to="rising_lava" method="_on_timer_timeout"]
