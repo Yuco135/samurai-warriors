@@ -1018,9 +1018,6 @@ script = ExtResource("1_3xojo")
 [node name="Devil_boss" parent="." unique_id=1966764690 instance=ExtResource("6_xldjb")]
 position = Vector2(565, 370)
 
-[node name="flying_enemy" parent="." unique_id=491853228 instance=ExtResource("3_xvlyr")]
-position = Vector2(473, 290)
-
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=742420790]
 _spawnable_scenes = PackedStringArray("uid://bnyghe8y5ldi5")
 spawn_path = NodePath("..")
@@ -1155,7 +1152,7 @@ position = Vector2(0, 18)
 polygon = PackedVector2Array(266, 414, 946, 417, 943, 140, 264, 141, 267, 412, 220, 409, 240, 100, 961, 118, 977, 425, 707, 452)
 
 [node name="level_collisions" type="CollisionPolygon2D" parent="FlyingEnCollisions" unique_id=1537268360]
-polygon = PackedVector2Array(1404, -106, -1038, 175, -1501, 156, -1510, 1259, -1182, 3897, -831, 3987, 1207, 3840, 2704, 3445, 3197, 2291, 3120, 1051)
+polygon = PackedVector2Array(1488, -120, -1113, 153, -1544, 113, -1537, 1010, -1539, 1262, -847, 3296, -1308, 3836, -1094, 4130, 3666, 3344, 2768, -160, 1632, -121, 2839, -256, 3824, 3153, 3840, 3526, -1149, 4289, -1499, 3661, -1070, 3216, -1761, 833, -1642, -129)
 
 [node name="healing_taiyaki" parent="." unique_id=1095849073 instance=ExtResource("16_xh6e8")]
 position = Vector2(-503, 310.99997)
@@ -1235,6 +1232,14 @@ autostart = true
 
 [node name="LavaExplosion" type="AudioStreamPlayer" parent="rising_lava" unique_id=1205795572]
 stream = ExtResource("22_wqt4d")
+
+[node name="flying_enemies" type="Node2D" parent="." unique_id=2098748215]
+
+[node name="flying_enemy" parent="flying_enemies" unique_id=491853228 instance=ExtResource("3_xvlyr")]
+position = Vector2(473, 290)
+
+[node name="flying_enemy2" parent="flying_enemies" unique_id=303008656 instance=ExtResource("3_xvlyr")]
+position = Vector2(1710, 2248)
 
 [connection signal="body_entered" from="arena_zone" to="Devil_boss" method="_on_arena_zone_body_entered"]
 [connection signal="body_exited" from="arena_zone" to="Devil_boss" method="_on_arena_zone_body_exited"]
