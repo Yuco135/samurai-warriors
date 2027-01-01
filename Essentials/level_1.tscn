@@ -1150,9 +1150,12 @@ texture = ExtResource("8_sjhr3")
 collision_layer = 2
 collision_mask = 2
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="FlyingEnCollisions" unique_id=1664601353]
+[node name="arena_collisions" type="CollisionPolygon2D" parent="FlyingEnCollisions" unique_id=1664601353]
 position = Vector2(0, 18)
 polygon = PackedVector2Array(266, 414, 946, 417, 943, 140, 264, 141, 267, 412, 220, 409, 240, 100, 961, 118, 977, 425, 707, 452)
+
+[node name="level_collisions" type="CollisionPolygon2D" parent="FlyingEnCollisions" unique_id=1537268360]
+polygon = PackedVector2Array(1404, -106, -1038, 175, -1501, 156, -1510, 1259, -1182, 3897, -831, 3987, 1207, 3840, 2704, 3445, 3197, 2291, 3120, 1051)
 
 [node name="healing_taiyaki" parent="." unique_id=1095849073 instance=ExtResource("16_xh6e8")]
 position = Vector2(-503, 310.99997)
