@@ -643,10 +643,10 @@ physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_msj2j")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_w11f4"]
-size = Vector2(77.25, 13.25)
+size = Vector2(290, 13.25)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bp5kt"]
-size = Vector2(15, 29.25)
+size = Vector2(16, 30)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xh6e8"]
 texture = ExtResource("3_vtx6q")
@@ -1045,7 +1045,7 @@ format = 2
 layer_0/tile_data = PackedInt32Array(14352510, 0, 0, 14352511, 0, 0, 14352512, 0, 0, 14352513, 0, 0, 14352514, 0, 0, 14352515, 0, 0, 14352516, 0, 0, 14352517, 0, 0, 14352518, 0, 0, 14352519, 0, 0, 14352520, 0, 0, 14352521, 0, 0, 14352522, 0, 0, 14352523, 0, 0, 14352524, 0, 0, 14352525, 0, 0, 14352526, 0, 0, 14352527, 0, 0, 14352509, 0, 0, 10485846, 196608, 0, 10420310, 196608, 0, 10354774, 196608, 0, 10289238, 196608, 0, 10223702, 196608, 0, 10158166, 196608, 0, 10092630, 196608, 0, 10027094, 196608, 0, 9961558, 196608, 0, 9896022, 196608, 0, 9830486, 196608, 0, 9764950, 196608, 0, 9699414, 196608, 0, 9633878, 196608, 0, 9568342, 196608, 0, 9502806, 196608, 0, 9437270, 196608, 0, 16056312, 0, 0, 16056313, 0, 0, 16056314, 0, 0, 16056315, 0, 0, 16056311, 0, 0, 10223783, 0, 0, 10223784, 0, 0, 10223785, 0, 0, 10223786, 0, 0, 10223787, 0, 0, 10223808, 0, 0, 10223807, 0, 0, 10223806, 0, 0, 10223805, 0, 0, 10223804, 0, 0, 10223803, 0, 0, 10223782, 0, 0, 10223793, 0, 0, 10223794, 0, 0, 10223795, 0, 0, 10223796, 0, 0, 10223797, 0, 0, 10223792, 0, 0, 10223802, 0, 0, 10223801, 0, 0, 10223800, 0, 0, 10223799, 0, 0, 10223798, 0, 0, 10223788, 0, 0, 10223789, 0, 0, 10223790, 0, 0, 10223791, 0, 0, 12255193, 196608, 0, 12189657, 196608, 0, 11468761, 196608, 0, 11403225, 196608, 0, 10682329, 196608, 0, 10616793, 196608, 0, 9895897, 196608, 0, 9830361, 196608, 0, 11861965, 65536, 0, 11796429, 65536, 0, 11075533, 65536, 0, 11009997, 65536, 0, 10289101, 65536, 0, 10223565, 65536, 0, 9437133, 65536, 0, 9502669, 65536, 0)
 
 [node name="CollisionsSpike" type="CollisionShape2D" parent="spikes" unique_id=30987961]
-position = Vector2(2156, 3514.25)
+position = Vector2(2154, 3514.25)
 shape = SubResource("RectangleShape2D_w11f4")
 
 [node name="CollisionsSpike2" type="CollisionShape2D" parent="spikes" unique_id=1680651690]
@@ -1057,7 +1057,7 @@ position = Vector2(1385.5, 2443)
 shape = SubResource("RectangleShape2D_bp5kt")
 
 [node name="CollisionSpike4" type="CollisionShape2D" parent="spikes" unique_id=847045423]
-position = Vector2(2871.875, 2504.75)
+position = Vector2(2874.5, 2509.1875)
 shape = SubResource("RectangleShape2D_bp5kt")
 
 [node name="CollisionSpike5" type="CollisionShape2D" parent="spikes" unique_id=1118661160]
@@ -1085,7 +1085,7 @@ position = Vector2(-812, 2495)
 shape = SubResource("RectangleShape2D_bp5kt")
 
 [node name="CollisionSpike11" type="CollisionShape2D" parent="spikes" unique_id=872533435]
-position = Vector2(-614, 2400)
+position = Vector2(-610, 2400)
 shape = SubResource("RectangleShape2D_bp5kt")
 
 [node name="CollisionSpike12" type="CollisionShape2D" parent="spikes" unique_id=496458734]
@@ -1104,40 +1104,40 @@ shape = SubResource("RectangleShape2D_bp5kt")
 tile_map_data = PackedByteArray("AAARABYAAAALAAAAAAARABcAAAALAAEAAAARABgAAAALAAIAAAARABkAAAALAAMAAAARABoAAAALAAQAAAARABsAAAALAAUAAAARABAAAAALAAAAAAARABEAAAALAAEAAAARABIAAAALAAIAAAARABMAAAALAAMAAAARABQAAAALAAQAAAARABUAAAALAAUAAAARAAoAAAALAAIAAAARAAsAAAALAAMAAAARAAwAAAALAAQAAAARAA0AAAALAAUAAAARAA4AAAALAAQAAAARAA8AAAALAAUAAAARAAgAAAALAAAAAAARAAkAAAALAAEAAAASAAgAAAAAAAUAAAATAAgAAAABAAUAAAAUAAgAAAACAAUAAAAVAAgAAAADAAUAAAAWAAgAAAAEAAUAAAAXAAgAAAAFAAUAAAAYAAgAAAAGAAUAAAAZAAgAAAAHAAUAAAAaAAgAAAAIAAUAAAAbAAgAAAAJAAUAAAAcAAgAAAAKAAUAAAAdAAgAAAALAAUAAAAwAAgAAAAGAAUAAAAxAAgAAAAHAAUAAAAyAAgAAAAIAAUAAAAzAAgAAAAJAAUAAAA0AAgAAAAKAAUAAAA1AAgAAAALAAUAAAA2AAgAAAAAAAUAAAA3AAgAAAABAAUAAAA4AAgAAAACAAUAAAA5AAgAAAADAAUAAAA6AAgAAAAEAAUAAAA7AAgAAAAFAAUAAAA7ABUAAAAAAAAAAAA7ABYAAAAAAAEAAAA7ABcAAAAAAAIAAAA7ABgAAAAAAAMAAAA7ABkAAAAAAAQAAAA7ABoAAAAAAAUAAAA7AA8AAAAAAAAAAAA7ABAAAAAAAAEAAAA7ABEAAAAAAAIAAAA7ABIAAAAAAAMAAAA7ABMAAAAAAAQAAAA7ABQAAAAAAAUAAAA7AAkAAAAAAAAAAAA7AAoAAAAAAAEAAAA7AAsAAAAAAAIAAAA7AAwAAAAAAAMAAAA7AA0AAAAAAAQAAAA7AA4AAAAAAAUAAAA=")
 tile_set = SubResource("TileSet_3sy6q")
 
-[node name="Node2D" type="Node2D" parent="." unique_id=1780076992]
+[node name="bg" type="Node2D" parent="." unique_id=1780076992]
 
-[node name="Fuji" type="Sprite2D" parent="Node2D" unique_id=745503570]
+[node name="Fuji" type="Sprite2D" parent="bg" unique_id=745503570]
 z_index = -2
 texture_filter = 1
 position = Vector2(508, 319)
 scale = Vector2(2, 2)
 texture = ExtResource("7_n36qv")
 
-[node name="mountain_front" type="Sprite2D" parent="Node2D" unique_id=634400899]
+[node name="mountain_front" type="Sprite2D" parent="bg" unique_id=634400899]
 z_index = -3
 position = Vector2(611.25, 339)
 scale = Vector2(1.9759207, 1.2111111)
 texture = ExtResource("9_xvlyr")
 
-[node name="mountain_back" type="Sprite2D" parent="Node2D" unique_id=1808006819]
+[node name="mountain_back" type="Sprite2D" parent="bg" unique_id=1808006819]
 z_index = -5
 position = Vector2(591.99994, 290.0001)
 scale = Vector2(1.9050992, 1.85)
 texture = ExtResource("11_scpgn")
 
-[node name="mountain_middle" type="Sprite2D" parent="Node2D" unique_id=976710344]
+[node name="mountain_middle" type="Sprite2D" parent="bg" unique_id=976710344]
 z_index = -4
 position = Vector2(608.75, 311.5)
 scale = Vector2(1.905099, 1.3833333)
 texture = ExtResource("10_3xojo")
 
-[node name="clouds" type="Sprite2D" parent="Node2D" unique_id=1686884112]
+[node name="clouds" type="Sprite2D" parent="bg" unique_id=1686884112]
 z_index = -6
 position = Vector2(608.75, 265.5)
 scale = Vector2(1.9050992, 2.0277777)
 texture = ExtResource("12_vtx6q")
 
-[node name="Sky" type="Sprite2D" parent="Node2D" unique_id=254289963]
+[node name="Sky" type="Sprite2D" parent="bg" unique_id=254289963]
 z_index = -10
 position = Vector2(615.75, 286.5)
 scale = Vector2(2.035411, 1.7722223)
@@ -1205,6 +1205,16 @@ offset_right = 2023.0
 offset_bottom = 3268.0
 text = "Press Shift to dash"
 
+[node name="attack_label" type="Label" parent="tutorial_labels" unique_id=2071206733]
+layout_mode = 0
+offset_left = 1759.0
+offset_top = 2591.0
+offset_right = 2010.0
+offset_bottom = 2640.0
+text = "Right Click to do a normal attack
+left click to do a double attack"
+horizontal_alignment = 1
+
 [node name="healing_taiyaki_tut" type="Label" parent="tutorial_labels" unique_id=491801591]
 layout_mode = 0
 offset_left = 149.0
@@ -1241,6 +1251,9 @@ stream = ExtResource("22_wqt4d")
 
 [node name="flying_enemy" parent="flying_enemies" unique_id=491853228 instance=ExtResource("3_xvlyr")]
 position = Vector2(473, 290)
+
+[node name="flying_enemy2" parent="flying_enemies" unique_id=1492426006 instance=ExtResource("3_xvlyr")]
+position = Vector2(1428, 2731)
 
 [connection signal="body_entered" from="arena_zone" to="Devil_boss" method="_on_arena_zone_body_entered"]
 [connection signal="body_exited" from="arena_zone" to="Devil_boss" method="_on_arena_zone_body_exited"]
