@@ -117,6 +117,7 @@ func _physics_process(delta: float) -> void:
 			if direction:
 				if dashing:
 					velocity.x = direction * DASH_SPEED
+					velocity.y = 0.0
 				else: 
 					velocity.x = direction * SPEED
 				
